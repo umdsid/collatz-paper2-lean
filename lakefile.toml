@@ -9,7 +9,7 @@ rev = "5ed2965256430c3649e86755f9576b54eca72435"
 
 [[lean_lib]]
 name = "CollatzCritical"
-globs = ["CollatzCritical.+"]
+globs = ["CollatzCritical", "CollatzCritical.Displacement", "CollatzCritical.GapIdentity", "CollatzCritical.Tilt", "CollatzCritical.Selection", "CollatzCritical.Divisor", "CollatzCritical.Survivors", "CollatzCritical.Reduction"]
 
 [[lean_lib]]
 name = "CollatzCriticalTests"

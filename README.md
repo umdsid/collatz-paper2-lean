@@ -43,6 +43,6 @@ lake exe cache get
 bash scripts/build_lean.sh        # builds module by module, writes lean_report.txt
 ```
 
-Policy as in paper 1: external classical inputs enter as explicit hypotheses, never as axioms; no `sorry`. **The Lean sources were written without access to a Lean toolchain; the status of each module is whatever `lean_report.txt` records after a local build.** Not formalized: the Sparre Andersen identity, local limit theorems, the invariance principle, RL.
+Policy as in paper 1: external classical inputs enter as explicit hypotheses, never as axioms; no `sorry`. **Verified locally** with Lean v4.34.0 and the Mathlib revision of paper 1: all seven modules and the executable checks build, there is no `sorry`, and the declarations depend only on `propext`, `Classical.choice` and `Quot.sound` (see [`LEAN_BUILD_REPORT.txt`](LEAN_BUILD_REPORT.txt)). Not formalized: the Sparre Andersen identity, local limit theorems, the invariance principle, RL.
 
 Software is distributed under the [MIT license](LICENSE). Please cite the accompanying manuscript when using this work.

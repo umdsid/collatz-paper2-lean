@@ -12,7 +12,8 @@ theorem log_gap (r K : ℕ) (H : ℝ) (hH : 0 < H)
     (h2 : (2 : ℝ) ^ K = 3 ^ r * Real.exp (-H)) :
     Real.log ((3 : ℝ) ^ r - 2 ^ K) = r * Real.log 3 + Real.log (1 - Real.exp (-H)) := by
   have hpos : 0 < 1 - Real.exp (-H) := by
-    have := Real.exp_lt_one (show -H < 0 by linarith)
+    have h0 : Real.exp (-H) < Real.exp 0 := Real.exp_lt_exp.mpr (by linarith)
+    rw [Real.exp_zero] at h0
     linarith
   have h1 : (3 : ℝ) ^ r - 2 ^ K = 3 ^ r * (1 - Real.exp (-H)) := by
     rw [h2]; ring

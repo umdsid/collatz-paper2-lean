@@ -1,0 +1,43 @@
+collatz-paper2-lean build report  2026-12-27T00:38:18Z
+lean-toolchain: leanprover/lean4:v4.34.0
+Lake version 5.0.0-src+293d5d0 (Lean version 4.34.0)
+== fetching the Mathlib cache
+warning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+Current branch: HEAD
+Using cache from origin: (some leanprover-community/mathlib4)
+No files to download
+Already decompressed 8908 file(s)
+
+== per-module results
+PASS  CollatzCritical.Displacement
+PASS  CollatzCritical.GapIdentity
+PASS  CollatzCritical.Tilt
+PASS  CollatzCritical.Selection
+PASS  CollatzCritical.Divisor
+PASS  CollatzCritical.Survivors
+PASS  CollatzCritical.Reduction
+
+== full library
+PASS  lake build CollatzCritical
+
+== executable checks (CollatzCriticalTests)
+PASS  CollatzCriticalTests
+
+== axiom audit
+warning: manifest out of date: git url of dependency 'mathlib' changed; use `lake update mathlib` to update it
+warning: manifest out of date: git revision of dependency 'mathlib' changed; use `lake update mathlib` to update it
+'CollatzCritical.Displacement.displacement_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCritical.Displacement.escape_divisor_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCritical.GapIdentity.log_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCritical.GapIdentity.escape_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCritical.Tilt.two_rpow_one_add_thetaStar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCritical.Tilt.rho_identity_concrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCritical.Tilt.geometric_pmf_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCritical.Selection.not_seven_dvd_gap' depends on axioms: [propext, Quot.sound]
+'CollatzCritical.Divisor.expectation_log_divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCritical.Survivors.U_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CollatzCritical.Reduction.reaches_one_of_descent' does not depend on any axioms
+== sorry scan
+no sorry
+DECLARATION_INDEX.csv: 35 declarations; SOURCE_SHA256.json: 10 files

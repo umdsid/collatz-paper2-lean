@@ -1,6 +1,6 @@
 # Theorem correspondence (paper 2)
 
-Status: P proved · C conditional on RL · N numerical · O open · L Lean declaration (uncompiled until `lean_report.txt` says PASS).
+Status: P proved · C conditional on RL · N numerical · O open · L Lean declaration (builds; see `LEAN_BUILD_REPORT.txt`).
 
 | Manuscript | Statement | Status | Code | Lean |
 |---|---|---|---|---|

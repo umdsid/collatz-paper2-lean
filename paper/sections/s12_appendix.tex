@@ -14,7 +14,7 @@ Everything below is in the directory \texttt{code/} of the repository, and \text
 The survival recursion is $f_{j+1}=\mathrm{lfilter}([0,\tfrac12],[1,-\tfrac12],f_j)$ on the $K$-axis truncated at $\lfloor(j+1)\kappa\rfloor$ (the one-pole filter implements $\sum_{a\ge1}2^{-a}f_j(K-a)$). The conditioned kernel \eqref{eq:kernel} uses the backward recursion started at the wall, with normalization by the value at the wall and clipping at $10^{250}$ to avoid underflow.
 
 \section{Lean 4 status}\label{app:lean}
-Paper 1's formalization policy is followed: external classical inputs enter as explicit hypotheses, never as axioms, and there is no \texttt{sorry}. The Lean sources (library \texttt{CollatzCritical}) have been written but, \textbf{until the repository's \texttt{lean\_report.txt} says otherwise, they have not been compiled}; expect small repairs of lemma names. Modules:
+Paper 1's formalization policy is followed: external classical inputs enter as explicit hypotheses, never as axioms, and there is no \texttt{sorry}. The Lean sources (library \texttt{CollatzCritical}) build with Lean v4.34.0 and the Mathlib revision of paper 1: all modules and the executable checks pass, there is no \texttt{sorry}, and the declarations depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (\texttt{LEAN\_BUILD\_REPORT.txt}). Modules:
 \begin{itemize}
 \item \texttt{Displacement}: Steps 3--4 of Theorem~\ref{thm:B2} (divisibility of the displacement; an odd divisor of an even number is at most half of it).
 \item \texttt{GapIdentity}: Proposition~\ref{prop:B1} and the algebra of Step~5 of Theorem~\ref{thm:B2}.

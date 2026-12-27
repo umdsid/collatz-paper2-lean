@@ -9,3 +9,6 @@ code/*.npy
 code/bj.h.bak
 paper/main.pdf
 __pycache__/
+.DS_Store
+**/.DS_Store
+lean_report.txt
