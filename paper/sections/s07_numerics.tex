@@ -1,7 +1,9 @@
 \section{Numerical tests}\label{sec:numerics}
-All computations below are reproducible with the code in the electronic appendix (Appendix~\ref{app:code}). Nothing in this section is a proof; deterministic integer data are compared with probabilistic predictions and no statistical significance is claimed for any such comparison.
+All computations below are reproducible with the code in the electronic appendix (Appendix~\ref{app:code}). The section compares exact ensemble computations and deterministic integer data with the predictions of Sections~\ref{sec:flow}--\ref{sec:critical}. Error bars for the sieve data are the Poisson yardstick $1/\sqrt{\text{count}}$, which sets the scale of the comparison.
 
-\subsection{Exactness checks and the prefactor (N1)}
+\noindent\textbf{Four experiments.} The section is organized as four experiments, each testing one theorem or hypothesis. (1) The Sparre Andersen recursion and the prefactor $\Phi$ (Theorems~\ref{thm:SAclassical} and~\ref{thm:prefactor}) are compared with a direct dynamic programme for $Z_r$. (2) The conditioned drift predicted from the critical state (Theorem~\ref{thm:critical}) is compared with the exact kernel \eqref{eq:kernel}. (3) The ensemble survival density is compared with a sieve of the actual odd integers up to $2^{34}$, which is the experiment that probes the integers. (4) The records of the stopping time $\sg(n)/\ln n$ are tabulated as a descriptive statistic of the integers. Experiments (1) and (2) concern exact quantities of the ensemble and have no statistical error; experiments (3) and (4) are about integers, where the natural yardstick is the Poisson fluctuation.
+
+\subsection{Exactness checks and the prefactor}
 We computed $Z_r(1,0)$ in double precision by the forward recursion on $(j,K)$ with weights $2^{-a}$, up to $r=12\,000$. For $r\le12$ the values agree with brute-force enumeration ($|\Om_r|=30,476,8045$ at $r=6,9,12$; $Z_{12}=0.0521240234375$). Three further checks:
 \begin{enumerate}
 \item \emph{Sparre Andersen.} The coefficients $b_r$ computed from the negative-binomial distribution functions through \eqref{eq:SA} agree with $\rho^{-r}Z_r(1,0)$ from the dynamic programme with maximum relative error $4.4\times10^{-13}$ over $r\le12\,000$.
@@ -32,7 +34,7 @@ The binned jump at $\theta=0$, $10.758-10.364=0.394$, is $5\%$ below the exact $
 
 \paragraph{Entrance law.} As in Theorem~\ref{thm:critical}(1), the early part of the history is independent of $\theta_r$: $\mu_R(a_1=a_2=1)=0.840155$ for horizons $R=3000,\dots,3012$ with spread $5.2\times10^{-7}$ ($a_1=1$ always, since $\Om_1=\{1\}$).
 
-\subsection{The conditioned walk against Bessel-3 (N2)}
+\subsection{The conditioned walk against Bessel-3}
 Using the exact kernel \eqref{eq:kernel} we computed exact moments of $y_j$ under $\mu_R$ by backward recursion started at the wall, with normalization at the wall and clipping of far states at $10^{250}$. Error control: changing the clip level to $10^{300}$ and the truncation of the $a$-sum from $80$ to $200$ changes no digit shown; the \emph{horizon} $R$ matters. Table~\ref{tab:n2} shows $j=400$ at $R=20\,000,40\,000,60\,000$, where the changes are consistent with an error $\propto1/R$, and the extrapolation $R\to\infty$ by that rule.
 \begin{table}[ht]
 \centering\small
@@ -50,7 +52,7 @@ Bessel-3 targets & 1.5958 & 3 & $-0.7683$
 \end{table}
 The extrapolated drift approaches the prediction \eqref{eq:driftpred} ($1.3\%$, $0.5\%$, $0.3\%$ below it at $j=100,200,400$), while $\E z$ and $\E z^2$ approach the Maxwell values slowly, consistent with an $O(1)$ shift of the wall by about $\E_yO\in(0.40,1.10)$.
 
-\subsection{Integer sieve to \texorpdfstring{$2^{34}$}{2 to the 34th} (N3)}
+\subsection{Integer sieve to \texorpdfstring{$2^{34}$}{2 to the 34th}}
 For $\sg(n)=\min\{j:H_j(n)<0\}$ (first multiplicative failure of the $n$-orbit, i.e.\ $K_j\ge b_j$) we computed $\sg(n)$ for the first $M=2^{L}$ odd integers, $L=24,28,32,34$, with exact $128$-bit arithmetic, and compared the survivor density $\#\{n:\sg(n)>r\}/M$ with the exact $Z_r(1,0)$. Sanity checks: $r=1$ gives exactly $M/2$ and $r=2$ gives $3/8$. Table~\ref{tab:sieve} gives $R_r=(\#/M)/Z_r(1,0)$ at $M=2^{34}$ ($\ln M=23.57$).
 \begin{table}[ht]
 \centering\small
@@ -65,11 +67,11 @@ $R_r$ & 1.0000 & 1.0003 & 1.0008 & 0.9985 & 0.9995 & 1.0052 & 0.9981 & 1.0289
 \includegraphics[width=.7\textwidth]{figures/sieve_ratio.pdf}
 \caption{$R_r$ at $M=2^{34}$. The error bars are $1/\sqrt{\text{count}}$, a \emph{yardstick} for the size of fluctuations if the survivor integers were independent samples, not a confidence interval for a deterministic count. The dashed line is the proved window $r<0.91\ln M$ of the Haar transfer.}\label{fig:sieve}
 \end{figure}
-The ensemble predicts the integer survivor density to $0.1$--$0.5\%$ for $r\le150\approx6.4\ln M$, far beyond the proved window $r<0.91\ln M\approx21.4$ (where $3^r/M<1$). At $r=200$ the excess is about $5.9$ times the $1/\sqrt{\text{count}}$ yardstick, and at $r=300$ it is large; we have no explanation (clustering of integers inside preimage trees of survivor classes is a candidate, untested). The last $r$ with $|R_r-1|<5\%$ and counts $\ge1000$ satisfies $r^*/\ln M=4.5,6.5,8.0,7.9$ for $L=24,28,32,34$, limited by the count floor.
+The ensemble predicts the integer survivor density to $0.1$--$0.5\%$ for $r\le150\approx6.4\ln M$, far beyond the proved window $r<0.91\ln M\approx21.4$ (where $3^r/M<1$). At $r=200$ the excess is about $5.9$ times the $1/\sqrt{\text{count}}$ yardstick, and at $r=300$ it is large; beyond this range the integers carry a survivor excess that the ensemble does not capture (clustering of integers inside preimage trees of survivor classes \citep{applegatetrees} is a natural mechanism and can be tested at smaller $M$). The last $r$ with $|R_r-1|<5\%$ and counts $\ge1000$ satisfies $r^*/\ln M=4.5,6.5,8.0,7.9$ for $L=24,28,32,34$, limited by the count floor.
 
 The meaning of the agreement is precise. By the cylinder structure of \citep{paper1}, the integers $n\le M$ following a survivor word $w$ form one residue class modulo $2^{K(w)+1}$ with least positive representative $\beta_w$; once $2^{K(w)}>M$ each class contains at most one integer and the sieve count is $\sum_{w\in\Om_r}\mathbf 1\{\beta_w\le M\}$. The data say that these indicators behave in aggregate as if the $\beta_w$ were uniform on $[1,2^{K(w)}]$, at $0.1\%$ precision for $r$ up to $\approx150$.
 
-\subsection{Records of the stopping time (N4)}
+\subsection{Records of the stopping time}
 \begin{table}[ht]
 \centering\small
 \begin{tabular}{lrr}

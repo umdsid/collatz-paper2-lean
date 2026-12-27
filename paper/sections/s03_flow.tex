@@ -1,5 +1,7 @@
 \section{The exact flow}\label{sec:flow}
-\noindent\textbf{What this section does.} Paper 1 studies sums of $2^{-K(w)}$ over valuation words that pass a multiplicative test at every prefix. Here we say, once and for all, what that sum \emph{is}: the probability that a one-dimensional random walk with a particular step law has not yet gone below zero. Nothing deep is needed for this identification (it is Terras's observation \citep{terras}), and we do not claim it. What is used in the rest of the paper is the way the identification organizes the computation: a single exact one-step recursion (Proposition~\ref{prop:flow}) from which both the finite-size values of $Z_r(1,0)$ and the Markov structure of the conditioned ensemble (Theorem~\ref{thm:markov}) follow by short, fully explicit arguments.
+\noindent\textbf{Overview.} Part~I studies sums of $2^{-K(w)}$ over valuation words that pass a multiplicative test at every prefix. In this section the sum is identified with a probability: the probability that a one-dimensional random walk with a particular step law has not yet gone below zero. The identification is the Terras--Everett model \citep{terras,everett}, and it organizes the computation of the whole paper: a single exact one-step recursion (Proposition~\ref{prop:flow}) from which both the finite-size values of $Z_r(1,0)$ and the Markov structure of the conditioned ensemble (Theorem~\ref{thm:markov}) follow by short, fully explicit arguments.
+
+\noindent\textbf{In plain terms.} The introduction explained that valuation words of odd $2$-adic integers are i.i.d.\ geometric (Figure~\ref{fig:cylinders}), and that a word is a survivor when its height path stays above the wall (Figure~\ref{fig:path}). Hence ``the density of odd integers that have not yet contracted after $r$ steps'' is the probability that a random walk, whose steps are $\log3-a\log2$ with $a$ geometric, has not yet touched the negative half-line. A small case makes the statement concrete. For $r=3$ the survivor words are $(1,1,1)$, $(1,1,2)$ and $(1,2,1)$, with Haar weights $\tfrac18$, $\tfrac1{16}$ and $\tfrac1{16}$ (the words $(1,1,3)$, $(1,2,2)$ and every word with $a_1\ge2$ or $a_2\ge3$ leave the half-line), so $Z_3(1,0)=\tfrac14$: one quarter of the odd integers have coefficient stopping time larger than $3$. The rest of the section builds the machinery that computes such numbers recursively and describes the typical survivor. The central observation is that to compute the survival probability over $n+1$ steps from height $y$ it suffices to condition on the first step and ask the same question from the new height over $n$ steps; this closes the computation on the single function $y\mapsto U_n(y)$.
 
 \subsection{The walk dictionary}
 \begin{proposition}[Walk dictionary]\label{prop:dict}
@@ -9,7 +11,7 @@ Z_r(1,0)=U_r(0),\qquad\text{where}\quad U_n(y):=\Prob(\tau_y>n).
 \]
 \end{proposition}
 \begin{proof}
-\emph{Step 1: the law of a word.} The numbers $2^{-k}$, $k\ge1$, sum to $1$ (geometric series), so they define a probability on $\{1,2,\dots\}$. For independent copies, the probability of the particular word $w=(a_1,\dots,a_r)$ is the product $\prod_i2^{-a_i}=2^{-K(w)}$. In other words, the weight $2^{-K(w)}$ that paper 1 calls the Haar weight of the $2$-adic cylinder of $w$ is exactly the probability that the first $r$ draws equal $w$.
+\emph{Step 1: the law of a word.} The numbers $2^{-k}$, $k\ge1$, sum to $1$ (geometric series), so they define a probability on $\{1,2,\dots\}$. For independent copies, the probability of the particular word $w=(a_1,\dots,a_r)$ is the product $\prod_i2^{-a_i}=2^{-K(w)}$. In other words, the weight $2^{-K(w)}$ that Part~I calls the Haar weight of the $2$-adic cylinder of $w$ is exactly the probability that the first $r$ draws equal $w$.
 
 \emph{Step 2: heights.} By definition $H_j=jg-hK_j=\sum_{i\le j}(g-ha_i)=S_j$.
 
@@ -68,7 +70,7 @@ and the marginal law of the prefix is
 \end{equation}
 \end{theorem}
 \begin{proof}
-\emph{Idea.} The probability of a prefix under $\mu_r$ is the total weight of its admissible completions, divided by $Z_r$; the total weight of completions only depends on where the prefix left the walk, i.e.\ on $y_j$.
+\emph{Outline.} The probability of a prefix under $\mu_r$ is the total weight of its admissible completions, divided by $Z_r$; the total weight of completions only depends on where the prefix left the walk, i.e.\ on $y_j$.
 
 \emph{Step 1 (prefix marginal).} Fix a surviving prefix $w_j$. A completion $v=(a_{j+1},\dots,a_r)$ is admissible iff $w_jv\in\Om_r$, i.e.\ iff the walk started at $y_j$ and driven by $v$ stays $\ge0$ for $r-j$ steps. The weight of $w_jv$ is $2^{-K_j}2^{-K(v)}$, so
 \[

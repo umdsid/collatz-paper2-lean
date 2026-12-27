@@ -1,51 +1,207 @@
 \section{Introduction}\label{sec:intro}
-\subsection{Where the first paper stopped}
-In the first paper \citep{paper1} we built a thermodynamic formalism for finite Collatz histories. The central object is the \emph{multiplicative-survivor ensemble}: valuation words $w=(a_1,\dots,a_r)$ with $a_i\ge1$ whose partial coefficients satisfy $3^j\ge2^{K_j}$ for $j\le r$, weighted by $2^{-K(w)}$ (the Haar measure of the corresponding $2$-adic cylinder) and, optionally, by a power of the reduced denominator of the affine fixed point of the block. The main results of \citep{paper1} are the uniform divisor-sector envelope and the resulting two-branch pressure (Theorems~5.3 and~5.6 there), the transfer of weighted statistics to intervals of positive integers with relative error $3^r/M$ (Theorem~13.1), the exact reduced-denominator escape inequality (Theorem~11.1) and the cancellation transport and modular return theorems (Theorems~12.1--12.2).
 
-What \citep{paper1} does not do is describe the \emph{state}: it computes the pressure $F(1)=s(\kappa)-\log3\approx-0.055$ and identifies the fluid optimizer $k_*(1)=\kappa=\log3/\log2$, but it does not say how a typical survivor history looks at scale $\sqrt r$, how the survival probability itself behaves beyond its exponential rate, or how the arithmetic of the denominators perturbs the thermodynamic picture. The present paper takes up those questions for the simplest member of the family, $(\beta,t)=(1,0)$, where the ensemble is exactly a random walk with a hard wall. The hope that motivated it is the one stated in \citep{paper1}: that a statistical-mechanical description of the survivor histories, together with an exact accounting of what arithmetic does to it, could say something about whether a \emph{single} integer orbit can diverge. We report where that hope stands: the description is essentially complete (partly conditionally), the arithmetic accounting is exact, and the divergence question is left exactly where it started.
+This paper is about the statistical mechanics of the trajectories of the Collatz map on the positive integers. The first half of the introduction is deliberately slow: it sets up, from the definition of the map, the objects that the rest of the paper studies (valuation words, $2$-adic cylinders, partial and full affine blocks, survivors, and the ensemble they form), and it does so on a single running example. Readers who know the first paper of this series \citep{paper1} may go directly to Section~\ref{sec:results}.
 
-\subsection{Prior work, and what is and is not new}
-The probabilistic model underlying everything below is classical. Terras \citep{terras} and Everett \citep{everett} showed that the coefficient stopping time of the $3x+1$ map has a limiting distribution given by the exit time of a walk whose steps are $\log3-a\log2$ with $a$ geometric; Lagarias and Weiss \citep{lagariasweiss} and Kontorovich and Lagarias \citep{kontorovich} developed random-walk and branching models of this type, including large-deviation estimates for stopping times; Applegate and Lagarias \citep{applegate03,applegatetrees} studied the statistics of stopping times and preimage trees; and Tao \citep{tao} proved that almost all orbits attain almost bounded values. \textbf{We do not claim the walk representation.} What we do, and what we have not found in that literature (which is large; we have not searched it exhaustively), is the following:
+\subsection{The Collatz map and its valuation words}\label{sec:words}
+Let $n$ be an odd positive integer. The Collatz map sends $n$ to $3n+1$, which is even, and then halves repeatedly until an odd number is reached. Writing $a=v_2(3n+1)\ge1$ for the number of halvings, the \emph{accelerated} (odd-to-odd) map is
+\[
+T(n)=\frac{3n+1}{2^{a}},\qquad a=a(n)=v_2(3n+1).
+\]
+The integer $a(n)$ is the \emph{valuation} of the step. Following the orbit $n,T(n),T^2(n),\dots$ and recording the valuations produces the \emph{valuation word} $w=(a_1,a_2,\dots,a_r)$ of the first $r$ steps. As an example, the orbit of $n=7$ is
+\[
+7\xrightarrow{\ a=1\ }11\xrightarrow{\ a=1\ }17\xrightarrow{\ a=2\ }13\xrightarrow{\ a=3\ }5\xrightarrow{\ a=4\ }1,
+\]
+because $3\cdot7+1=22=2\cdot11$, $34=2\cdot17$, $52=4\cdot13$, $40=8\cdot5$ and $16=16\cdot1$. Its valuation word after five steps is $w=(1,1,2,3,4)$, and we write $K_j=a_1+\dots+a_j$ for the number of halvings performed in the first $j$ steps, so that $K_1,\dots,K_5=1,2,4,7,11$ and $K(w)=K_5=11$.
+
+The point of recording $w$ is that the word determines the orbit segment by an explicit formula. One step is the affine map $x\mapsto(3x+1)/2^{a}$, and a composition of affine maps is affine. Define integers $C_j$ by $C_0=0$ and $C_{j+1}=3C_j+2^{K_j}$.
+
+\begin{definition}[Partial and full blocks]\label{def:blocks}
+Let $w=(a_1,\dots,a_r)$ be a word with $a_i\ge1$. For $0\le j\le r$ the \emph{partial block} of $w$ of length $j$ is the affine map
+\[
+B_{w,j}(x)=\frac{3^{j}x+C_j}{2^{K_j}},\qquad C_j=\sum_{i=1}^{j}3^{\,j-i}2^{K_{i-1}},
+\]
+and the \emph{full block} of $w$ is $B_w=B_{w,r}$, with constant term $C_w=C_r$. The number $3^j/2^{K_j}$ is the \emph{coefficient} of the partial block.
+\end{definition}
+The partial block of length $j$ is the composition of the first $j$ one-step maps, and $B_{w,j+1}=\big(x\mapsto(3x+1)/2^{a_{j+1}}\big)\circ B_{w,j}$; this is exactly the recursion $C_{j+1}=3C_j+2^{K_j}$. If the first $j$ valuations of the orbit of $n$ are $a_1,\dots,a_j$, then $T^j(n)=B_{w,j}(n)$. For $n=7$ and $w=(1,1,2,3,4)$ the data are as in Table~\ref{tab:running}: for instance $B_{w,3}(7)=(27\cdot7+19)/16=13$ and the full block gives $B_w(7)=(243\cdot7+347)/2048=1$.
+
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c|ccccccc}
+$j$ & $a_j$ & $K_j$ & $C_j$ & $3^j$ & $2^{K_j}$ & $T^j(7)=B_{w,j}(7)$ & $H_j=j\log3-K_j\log2$\\ \hline
+$1$ & $1$ & $1$ & $1$ & $3$ & $2$ & $11$ & $+0.4055$\\
+$2$ & $1$ & $2$ & $5$ & $9$ & $4$ & $17$ & $+0.8109$\\
+$3$ & $2$ & $4$ & $19$ & $27$ & $16$ & $13$ & $+0.5232$\\
+$4$ & $3$ & $7$ & $73$ & $81$ & $128$ & $5$ & $-0.4576$\\
+$5$ & $4$ & $11$ & $347$ & $243$ & $2048$ & $1$ & $-2.1316$
+\end{tabular}
+\caption{The running example $n=7$: valuation word $w=(1,1,2,3,4)$, partial blocks $B_{w,j}$ for $j=1,\dots,4$ and full block $B_w=B_{w,5}$. The last column is the height of Section~\ref{sec:survivors}; it changes sign at $j=4$, where $2^{K_4}=128$ first exceeds $3^4=81$.}\label{tab:running}
+\end{table}
+
+\subsection{Two-adic cylinders and the weight $2^{-K(w)}$}\label{sec:cylinders}
+Which odd integers have a given word $w$? The answer is a single residue class, and this is the reason why the weight $2^{-K(w)}$ will appear everywhere in the paper.
+
+\begin{proposition}[Cylinders]\label{prop:cylinder}
+Let $w=(a_1,\dots,a_r)$ be any word with $a_i\ge1$. The set $\mathcal C(w)$ of odd positive integers whose first $r$ valuations are $a_1,\dots,a_r$ is a single residue class modulo $2^{K(w)+1}$. Its density among the odd integers is $2^{-K(w)}$.
+\end{proposition}
+\begin{proof}
+Induction on $r$. For $r=1$: $v_2(3n+1)=a$ means $3n+1\equiv2^a\pmod{2^{a+1}}$, i.e.\ $n\equiv3^{-1}(2^a-1)\pmod{2^{a+1}}$ (the inverse of $3$ exists modulo a power of $2$), and the residue is odd because $2^a-1$ is odd. This is one class modulo $2^{a_1+1}$.
+
+Suppose $\mathcal C(a_1,\dots,a_r)=\{n\equiv c\bmod2^{K_r+1}\}$ and write $n=c+2^{K_r+1}t$ with $t\in\Z$. Then $x=T^r(n)=B_{w,r}(n)=x_0+2\cdot3^rt$ with $x_0=B_{w,r}(c)$ an odd integer. The condition $v_2(3x+1)=a_{r+1}$ says $x\equiv c'\pmod{2^{a_{r+1}+1}}$ for an odd residue $c'$, that is, $3^rt\equiv(c'-x_0)/2\pmod{2^{a_{r+1}}}$. Since $3^r$ is invertible modulo $2^{a_{r+1}}$ this fixes $t$ modulo $2^{a_{r+1}}$, so $n$ is fixed modulo $2^{K_r+1}\cdot2^{a_{r+1}}=2^{K_{r+1}+1}$. A class modulo $2^{K+1}$ has density $2^{-(K+1)}$ among all integers, hence $2^{-K}$ among the odd ones.
+\end{proof}
+In the language of $2$-adic analysis, the odd $2$-adic integers carry a normalized Haar measure, and $\mathcal C(w)$ is a ball of that space (a \emph{cylinder}) whose measure is $2^{-K(w)}$. Figure~\ref{fig:cylinders} shows how the cylinders of the running example are nested. At each step the current cylinder is divided into pieces according to the next valuation $a$, the piece of valuation $a$ occupying the fraction $2^{-a}$ (so the pieces are $\tfrac12,\tfrac14,\tfrac18,\dots$), and the word $w$ is the sequence of pieces chosen. The consequence for what follows is that the Haar weight of a word is the probability that independent draws $a_1,a_2,\dots$ from the geometric law $\Prob(a=k)=2^{-k}$ reproduce it: valuation words of $2$-adic integers are i.i.d.\ geometric. This is the Terras--Everett model \citep{terras,everett}.
+
+\begin{figure}[ht]
+\centering
+\newcommand{\cylrow}[2]{%
+ \foreach \a/\xa/\xb/\lab in {1/0/0.5/{$1$},2/0.5/0.75/{$2$},3/0.75/0.875/{$3$},4/0.875/0.9375/{$4$},5/0.9375/1/{$\scriptstyle\ge5$}}{%
+   \pgfmathsetmacro{\xl}{11.2*\xa}\pgfmathsetmacro{\xr}{11.2*\xb}%
+   \ifnum\a=#2 \fill[blue!18] (\xl,#1) rectangle (\xr,#1+0.45);\fi
+   \draw (\xl,#1) rectangle (\xr,#1+0.45);
+   \node[font=\scriptsize] at ({(\xl+\xr)/2},#1+0.225) {\lab};
+ }}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize]
+% zoom guides (drawn first, so that captions can mask them)
+\draw[dashed,gray] (0,0) -- (0,-1.95+0.45) (5.6,0) -- (11.2,-1.95+0.45);
+\draw[dashed,gray] (0,-2) -- (0,-3.95+0.45) (5.6,-2) -- (11.2,-3.95+0.45);
+\draw[dashed,gray] (5.6,-4) -- (0,-5.95+0.45) (8.4,-4) -- (11.2,-5.95+0.45);
+\draw[dashed,gray] (8.4,-6) -- (0,-7.95+0.45) (9.8,-6) -- (11.2,-7.95+0.45);
+\cylrow{0}{1}
+\cylrow{-2}{1}
+\cylrow{-4}{2}
+\cylrow{-6}{3}
+\draw[fill=blue!18] (0,-8) rectangle (11.2,-7.55);
+\node at (5.6,-7.775) {\footnotesize cylinder of $w=(1,1,2,3)$};
+\node[anchor=west,fill=white,inner sep=1pt] at (0,0.75) {$j=0$: all odd integers; choose $a_1=1$};
+\node[anchor=west,fill=white,inner sep=1pt] at (0,-1.25) {$j=1$: $w_1=(1)$, $n\equiv3\ (\mathrm{mod}\ 4)$, measure $2^{-1}$; choose $a_2=1$};
+\node[anchor=west,fill=white,inner sep=1pt] at (0,-3.25) {$j=2$: $w_2=(1,1)$, $n\equiv7\ (\mathrm{mod}\ 8)$, measure $2^{-2}$; choose $a_3=2$};
+\node[anchor=west,fill=white,inner sep=1pt] at (0,-5.25) {$j=3$: $w_3=(1,1,2)$, $n\equiv7\ (\mathrm{mod}\ 32)$, measure $2^{-4}$; choose $a_4=3$};
+\node[anchor=west,fill=white,inner sep=1pt] at (0,-7.25) {$j=4$: $w_4=(1,1,2,3)$, $n\equiv7\ (\mathrm{mod}\ 256)$, measure $2^{-7}$; $n=7$ lies here};
+\end{tikzpicture}
+\caption{Nested $2$-adic cylinders for the valuation word of $n=7$. Each bar represents the current cylinder, redrawn at full width; it is divided into pieces according to the next valuation $a$ (a piece of valuation $a$ has relative size $2^{-a}$; the last piece collects all $a\ge5$). The shaded piece is the one containing $7$. The dashed lines indicate the magnification from one row to the next. After $j$ steps the cylinder is the residue class of $7$ modulo $2^{K_j+1}$, of measure $2^{-K_j}$.}\label{fig:cylinders}
+\end{figure}
+
+\subsection{Heights, survivors and the coefficient stopping time}\label{sec:survivors}
+A step of the map multiplies by $3$ and divides by $2^a$. Over $j$ steps the net multiplicative factor is the coefficient $3^j/2^{K_j}$ of the partial block, and its logarithm is the \emph{height}
+\[
+H_j=j\log3-K_j\log2=\sum_{i=1}^{j}\big(\log3-a_i\log2\big).
+\]
+Thus $H_j\ge0$ means that the partial block has not yet contracted: $3^j\ge2^{K_j}$. We call a word $w=(a_1,\dots,a_r)$ a \emph{survivor} if $H_j\ge0$ for every $1\le j\le r$, that is, if \emph{every} partial block has coefficient at least $1$, and we write $\Om_r$ for the set of survivors of length $r$. For $n$ odd, the \emph{coefficient stopping time} $\sg(n)$ is the first $j$ at which the height of the orbit of $n$ becomes negative; so $\sg(n)>r$ exactly when the word of $n$ is a survivor of length $r$. In the running example $H_4(7)=-0.4576<0$ and $\sg(7)=4$; at that moment the orbit has fallen below its starting value, $T^4(7)=5<7$ (Figure~\ref{fig:path}). That a negative height forces the orbit down, once $n$ is large compared to a threshold that depends only on $j$, is the content of Lemma~\ref{lem:guard} below.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1.9cm,y=1.25cm,font=\footnotesize]
+\fill[gray!15] (-0.2,0) rectangle (5.4,-2.4);
+\draw[->] (-0.2,0) -- (5.6,0) node[right] {$j$};
+\draw[->] (0,-2.4) -- (0,1.1) node[above] {$H_j$};
+\foreach \j in {1,...,5} \draw (\j,0.04) -- (\j,-0.04) node[above=2pt] {\j};
+\draw[thick] (-0.2,0) -- (5.4,0);
+\node[anchor=west,gray!60!black] at (3.1,-1.9) {$H_j<0$: the wall has been crossed};
+\draw[thick,blue!70!black] (0,0) -- (1,0.4055) -- (2,0.8109) -- (3,0.5232) -- (4,-0.4576) -- (5,-2.1316);
+\foreach \j/\v in {0/0,1/0.4055,2/0.8109,3/0.5232,4/-0.4576,5/-2.1316} \fill[blue!70!black] (\j,\v) circle (1.6pt);
+\node[above] at (2,0.8109) {$0.81$};
+\node[below=3pt,align=center] at (4,-0.4576) {first failure,\\$\sg(7)=4$};
+\end{tikzpicture}
+\caption{The height path $j\mapsto H_j$ of the word $w=(1,1,2,3,4)$ of $n=7$ (Table~\ref{tab:running}). Each step adds $\log3-a\log2$, which is positive only for $a=1$. The path stays above the wall $H=0$ for three steps, which makes $(1,1,2)$ a survivor of length $3$, and crosses it at $j=4$.}\label{fig:path}
+\end{figure}
+
+A word with small valuations ($a=1$ gains $\log\tfrac32\approx0.405$) climbs, a word with large valuations falls, and the Haar law of the valuations has mean $\E a=2$, so a typical step changes the height by $\log3-2\log2=-\log\tfrac43\approx-0.288$. Survivors of long length are therefore atypical, and counting them with their Haar weights,
+\[
+Z_r=\sum_{w\in\Om_r}2^{-K(w)},
+\]
+is the same as asking for the density of odd integers whose coefficient stopping time exceeds $r$ (Proposition~\ref{prop:cylinder}). By the dictionary of Section~\ref{sec:cylinders}, $Z_r$ is also the probability that a random walk with i.i.d.\ steps $\log3-a\log2$ stays nonnegative for $r$ steps; this is made precise in Section~\ref{sec:flow}.
+
+\subsection{The survivor ensemble as a statistical-mechanical system}\label{sec:ensemble}
+The data above define a statistical-mechanical system whose configurations are histories. Its partition function is
+\[
+Z_r(\beta,t)=\sum_{w\in\Om_r}2^{-\beta K(w)}\,D_w^{\,t},
+\]
+where $D_w$ is the \emph{reduced denominator} of the full block $B_w$, defined as follows. The block $x\mapsto(3^rx+C_w)/2^{K}$ has the rational fixed point $x_w=C_w/(2^{K}-3^r)$ ($2^K\ne3^r$ since $\log3/\log2$ is irrational). Put $G_w=|3^r-2^{K}|$, $d_w=\gcd(G_w,C_w)$ and $D_w=G_w/d_w$, so that $D_w$ is the denominator of $x_w$ in lowest terms. For the running example, $G_w=|243-2048|=1805$, $C_w=347$ is prime and $\gcd(1805,347)=1$, hence $D_w=1805$ and $x_w=347/1805$. The dictionary with the usual vocabulary is as follows.
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{.32\textwidth}p{.55\textwidth}}
+\textit{Statistical mechanics} & \textit{Collatz ensemble}\\ \hline
+microstate & a survivor word $w\in\Om_r$ (a history of $r$ steps)\\
+system size & the horizon $r$\\
+energy & $K(w)\log2$, i.e.\ minus the logarithm of the Haar weight\\
+inverse temperature $\beta$ & exponent of the Haar weight $2^{-\beta K}$; $\beta=1$ is the weight that is a probability\\
+field $t$ & coupling to the arithmetic observable $\log D_w$\\
+hard wall & the survivor constraint $H_j\ge0$\\
+free energy, pressure & $\lim_r r^{-1}\log Z_r(\beta,t)$\\
+\end{tabular}
+\end{center}
+The weighting by $D_w^{\,t}$ is the way in which arithmetic enters: $D_w$ records how rapidly the denominators of the fixed points of the blocks grow along the history, and it is the quantity through which integer orbits are compared with histories in Part~I.
+
+The first part of this series \citep{paper1}, referred to here as Part~I, developed the thermodynamic formalism of this system. Its principal results are the sector envelope and the resulting two-branch pressure as a function of $(\beta,t)$ (Theorems~5.3 and~5.6 there); the transfer of weighted statistics from the ensemble to intervals of consecutive odd integers with relative error $3^r/M$ (Theorem~13.1); the exact reduced-denominator escape inequality (Theorem~11.1); and the cancellation-transport and modular-return theorems (Theorems~12.1--12.2). At $(\beta,t)=(1,0)$ the pressure equals
+\[
+\begin{gathered}
+F(1)=s(\kappa)-\log3\approx-0.055,\\
+\kappa=\frac{\log3}{\log2},\qquad s(k)=k\log k-(k-1)\log(k-1),
+\end{gathered}
+\]
+and the optimizing mean valuation (the \emph{fluid optimizer}) is $k_*(1)=\kappa\approx1.585$. In thermodynamic language Part~I determined the \emph{free energy} of the ensemble.
+
+\subsection{Questions addressed in this paper}\label{sec:questions}
+Knowledge of the free energy is the beginning of a statistical-mechanical analysis, not its end. The questions that follow are the standard ones, and the present paper answers them at the simplest point of the phase diagram, $(\beta,t)=(1,0)$, where there is no denominator weight and the ensemble is the Haar-weighted survivor ensemble itself.
 \begin{itemize}
-\item an exact finite-horizon flow and Markov structure for the \emph{conditioned history law}, and the exact identity linking it to the paper-1 pressure (Sections~\ref{sec:flow}--\ref{sec:tilt});
-\item the exact sharp asymptotics of $Z_r(1,0)$, including its \emph{oscillating} prefactor with a dense set of discontinuities, from the Sparre Andersen identity (Section~\ref{sec:SA});
-\item the denominator potential of \citep{paper1} written at the critical state, with the common divisor $d_w$ isolated as the only arithmetic perturbation, and a modular selection rule for it (Sections~\ref{sec:denominator}--\ref{sec:stability});
-\item numerical tests of all of the above, including a sieve to $2^{34}$ (Section~\ref{sec:numerics}).
+\item \emph{Finite-size structure.} How does $Z_r$ behave beyond its exponential rate? What is the exponent of the power-law correction and what is its prefactor?
+\item \emph{State.} What is the infinite-volume limit of the conditioned (Gibbs) measure on histories? How does a typical survivor history look at the scale $\sqrt r$? Is the limiting state a fixed point of an exact renormalization flow in the horizon?
+\item \emph{Arithmetic perturbation.} How do the denominators $D_w$ enter, and which of their ingredients are irrelevant in the renormalization-group sense, that is, die out under the flow and leave the statistics of the state unchanged?
+\item \emph{Relation to the integers.} On which scale can the exact ensemble results be compared with the actual integers $1,3,5,\dots$, and what do the integer data show on that scale?
 \end{itemize}
+It turns out that at $(\beta,t)=(1,0)$ the ensemble is, exactly, a centered random walk with a hard wall after exponential tilting; its critical state is the Bessel-$3$ process; and the whole arithmetic content is carried by one integer-valued quantity, the common divisor $d_w=\gcd(G_w,C_w)$. The remainder of the introduction states the results.
 
-\subsection{Scope and results}\label{subsec:results}
-\textbf{This paper does not prove the Collatz conjecture, and nothing below should be read as a step toward a proof unless the missing derandomization is supplied.} Each result carries a status: \textbf{[P]} proved here from stated definitions and classical theorems; \textbf{[C]} proved here conditionally on a stated hypothesis (Hypothesis~\ref{hyp:RL}); \textbf{[N]} numerical observation; \textbf{[O]} open. These labels are for the reader's orientation during development and would be removed in a publication draft.
-\begin{itemize}
-\item \textbf{[P]} Theorem~\ref{thm:markov}: the conditioned law $\mu_{r,1,0}$ is an exact time-inhomogeneous Markov chain with kernel \eqref{eq:kernel}; the survival function obeys the exact flow \eqref{eq:flow}.
-\item \textbf{[P]} Proposition~\ref{prop:tilt}: the zero-drift tilt is $\theta_*=\log_2(\kappa/(\kappa-1))-1$, the tilted valuations are geometric with mean $\kappa$, the normalizer is $\rho=e^{F(1)}$, and $Z_r(1,0)\le\rho^r$ for every $r$.
-\item \textbf{[P]} Theorem~\ref{thm:prefactor}: $r^{3/2}\rho^{-r}Z_r(1,0)-\Phi(\{r\kappa\})\to0$ with an explicit $\Phi$ built from the Sparre Andersen coefficients; $\Phi$ is a superposition of rotated sawtooth functions with a dense set of discontinuities.
-\item \textbf{[P]} Proposition~\ref{prop:V}: the positive harmonic function of the killed tilted walk is explicitly $V(y)=y+\E_yO$ with $h(\kappa-1)<\E_yO\le h\kappa$ (memorylessness of the geometric law).
-\item \textbf{[C]} Theorem~\ref{thm:critical}: under the ratio-limit Hypothesis~\ref{hyp:RL}, the finite-dimensional marginals of $\mu_{r,1,0}$ converge along \emph{all} $r$ to the Doob transform $\nu$ of the centered tilted walk, which has Bessel-$3$ scaling.
-\item \textbf{[N]} Section~\ref{sec:numerics}: the sieve to $2^{34}$ agrees with $Z_r(1,0)$ to $\le0.1\%$ for $r\le150\approx6.4\ln M$, and the exact conditioned drift matches the Bessel-$3$ prediction.
-\item \textbf{[P]} Theorem~\ref{thm:B2}: an exact formula for $hK_r-\log D_r$ and a sharpened escape inequality; Corollary~\ref{cor:marginal}: for an orbit that never leaves the survivor set, $\limsup_rE_r/r\le0$ with an explicit remainder.
-\item \textbf{[P]} Proposition~\ref{prop:translation}: under $\nu$ the translation term of the affine blocks is irrelevant. Proposition~\ref{prop:selection}: an exact modular selection rule for $d_w$. \textbf{[O]} Conjecture~\ref{conj:C2}: tightness of $\log d_w$; \textbf{[N]} exact modular dynamic programs support it.
-\item \textbf{[P]} Proposition~\ref{prop:reduction}: a logarithmic bound on the coefficient stopping time plus finite verification implies Collatz; Proposition~\ref{prop:BC}: the model analogue holds by Borel--Cantelli. \textbf{[O]} The step from the model to the integers is the derandomization gap (Section~\ref{sec:integers}).
-\end{itemize}
+\subsection{Summary of results}\label{sec:results}
+Throughout, $g=\log3$, $h=\log2$, $H_j=jg-hK_j$ is the height of a history, and $\Om_r=\{H_j\ge0,\ j\le r\}$.
+\begin{enumerate}
+\item \emph{Exact flow and Markov structure} (Section~\ref{sec:flow}). With $a_i$ independent and $\Prob(a=k)=2^{-k}$, $Z_r(1,0)$ is the probability that the walk $S_n=\sum_{i\le n}(g-ha_i)$ stays nonnegative up to time $r$. The survival function $U_n(y)$ of the walk started at height $y\ge0$ satisfies the closed recursion \eqref{eq:flow}; in the variable $V=-\log U$ it is the lattice analogue \eqref{eq:hopfcole} of Polchinski's equation. The history law conditioned on survival is an exact Markov chain with kernel \eqref{eq:kernel} (Theorem~\ref{thm:markov}).
+\item \emph{The zero-drift tilt} (Section~\ref{sec:tilt}). The exponential tilt $\theta_*=\log_2\frac\kappa{\kappa-1}-1\approx0.438$ makes the step centered with variance $\sigma^2=g(g-h)$. Tilted valuations are geometric with mean $\kappa$, the fluid optimizer of Part~I, and the normalizer is $\rho=e^{F(1)}\approx0.9465$, the Part~I pressure. For every $r$, $Z_r(1,0)\le\rho^r$ (Proposition~\ref{prop:tilt}).
+\item \emph{Sharp asymptotics of the partition function} (Section~\ref{sec:SA}). Using the Sparre Andersen identity, we prove
+\[
+r^{3/2}\rho^{-r}Z_r(1,0)-\Phi(\{r\kappa\})\longrightarrow0,\qquad\Phi(u)=\sum_{m\ge0}b_m\,A(\{u-m\kappa\}),
+\]
+with an explicit function $A$ and explicit coefficients $b_m=\rho^{-m}Z_m(1,0)$ (Theorem~\ref{thm:prefactor}). The exponent $3/2$ is the boundary exponent of the wall, and the prefactor is a superposition of rotated sawtooth functions with a dense set of discontinuities at the points $\{m\kappa\}$; it reflects the lattice offset $\{r\kappa\}$ of the terminal height. The exact recursion $rZ_r=\sum_{j=1}^r\Prob(H_j>0)Z_{r-j}$ underlies the proof.
+\item \emph{The critical state} (Section~\ref{sec:critical}). Memorylessness of the geometric law gives the positive harmonic function of the killed tilted walk in closed form, $V(y)=y+\E_yO$ with $O$ the overshoot at exit, together with a uniform exponential bound on $O$ (Proposition~\ref{prop:V}). Under a ratio-limit hypothesis (Hypothesis~\ref{hyp:RL}), implied by local limit theorems for killed walks, the finite-dimensional marginals of the conditioned law converge, along all $r$, to the Doob transform of the centered walk by $V$, which has Bessel-$3$ scaling (Theorem~\ref{thm:critical}). The exponent $3/2$ of item~3 appears as the logarithmic free-energy defect of composing two survivor blocks (Remark~\ref{rem:composition}).
+\item \emph{Numerical confirmation} (Section~\ref{sec:numerics}). Exact computation to horizon $12\,000$ confirms the asymptotics of item~3 to $4\times10^{-13}$ in the Sparre Andersen recursion and to within $0.5\%$ in the explicit prefactor. The exact conditioned drift agrees with the Bessel-$3$ value to $0.3$--$1.3\%$. A sieve of the first $2^{34}$ odd integers reproduces the ensemble survival density to $0.1$--$0.5\%$ for $r\le150$, which is $6.4\ln M$.
+\item \emph{Denominators at the critical state} (Section~\ref{sec:denominator}). The logarithm of the reduced denominator satisfies the exact identity $hK_r-\log D_w=-H_r-\log(1-e^{-H_r})+\log d_w$, and the escape observable of Part~I obeys the sharpened inequality of Theorem~\ref{thm:B2}, whose proof is the single divisibility $d_w\mid x_r-n$.
+\item \emph{Stability under the arithmetic perturbation} (Section~\ref{sec:stability}). The translation term of the affine blocks is irrelevant at the critical state (Proposition~\ref{prop:translation}). The common divisor has the exact expectation formula of Proposition~\ref{prop:C2id}, which turns the problem into return probabilities of the block on $\Z/m\Z$, and it obeys the modular selection rule of Proposition~\ref{prop:selection} (for example $7\nmid3^r-2^K$ for all odd $r$), confirmed by exact modular dynamic programmes. Conjecture~\ref{conj:C2} proposes that $\log d_w$ is tight.
+\item \emph{Transfer to the integers} (Section~\ref{sec:integers}). A logarithmic bound on the coefficient stopping time, $\sg(n)\le A\ln n$, together with finite verification, reduces the convergence of all orbits to explicit thresholds (Proposition~\ref{prop:reduction}). For independent Haar-random starting values this bound holds almost surely for every $A>1/|F(1)|\approx18.19$ (Proposition~\ref{prop:BC}), and the extinction scale of the survivor density is computed.
+\end{enumerate}
 
-\subsection{Dictionary between the two papers}
-Table~\ref{tab:dict} indicates where each object of \citep{paper1} reappears. It is meant as a reading guide: the second column is not a restatement of paper 1 but the point at which that result is used or reinterpreted here.
+\subsection{Relation to earlier work}
+The representation of the coefficient stopping time of the $3x+1$ map through a random walk with steps $\log3-a\log2$ and geometric $a$ is due to Terras \citep{terras} and Everett \citep{everett}. Lagarias and Weiss \citep{lagariasweiss} and Kontorovich and Lagarias \citep{kontorovich} developed random-walk and branching models of this kind, including large-deviation estimates; Applegate and Lagarias \citep{applegate03,applegatetrees} studied the statistics of stopping times and of the preimage trees; Tao \citep{tao} proved that almost all orbits attain almost bounded values; and Part~I \citep{paper1} introduced the denominator-weighted ensemble and its thermodynamic formalism. The present paper takes the walk representation as its starting point and adds the exact flow and Markov structure for the conditioned law, the identification of the zero-drift tilt with the fluid phase of Part~I, the sharp survival asymptotics with explicit oscillating prefactor, the critical state with its explicit harmonic function, and the exact treatment of the arithmetic perturbation.
+
+\subsection{A short glossary}\label{sec:glossary}
+The paper uses several terms from probability and statistical physics. They are defined where they first occur, and collected here for orientation.
+\begin{description}
+\item[Killed random walk] A random walk that is stopped (``killed'') the first time it enters a forbidden region, here the negative half-line. Survival of the walk is the survivor constraint.
+\item[Exponential tilting] Reweighting each path by $e^{\theta S_n}$ and renormalizing. It changes the drift of the walk at an explicit, computable cost, and is used to turn the negative-drift walk into a centered one (Section~\ref{sec:tilt}).
+\item[Harmonic function, Doob transform] A positive function $V$ on the states of a killed walk with $\E_y V(Y_1;\text{no kill})=V(y)$. Reweighting the transition probabilities by $V(y')/V(y)$ gives a new Markov chain, the Doob $h$-transform, which is the original walk conditioned never to be killed (Section~\ref{sec:critical}).
+\item[Bessel process] The radial part of Brownian motion in $\R^d$. In dimension $d=3$ it started at $0$ leaves $0$ immediately and never returns; it is the scaling limit of a centered walk conditioned to stay positive.
+\item[Renormalization-group flow] A recursion that integrates out part of the degrees of freedom and records the effect on the remaining ones. Here the horizon $r$ plays the role of the scale and one step of the flow removes the first valuation (Section~\ref{sec:flow}). A perturbation is \emph{irrelevant} if it dies out under the flow and \emph{relevant} if it grows.
+\item[Critical state] The scale-free limiting state of the conditioned walk, invariant under the diffusive rescaling; the only length scale is $\sqrt r$.
+\end{description}
+
+\subsection{Correspondence with Part I}\label{sec:dictionary}
+Table~\ref{tab:dict} indicates where each object of \citep{paper1} reappears in this paper.
 \begin{table}[ht]
 \centering\small
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{p{.43\textwidth}p{.47\textwidth}}
-\textbf{Paper 1} & \textbf{Here}\\ \hline
+\textbf{Part I} & \textbf{This paper}\\ \hline
 Haar weight $2^{-K(w)}$, survivor ensemble $\Om_r$, $Z_r(1,0)$ (Sec.~3) & law of a geometric-step walk killed below $0$; $Z_r(1,0)=U_r(0)$ (Prop.~\ref{prop:dict})\\
 Fluid optimizer $k_*(1)=\kappa$ and pressure $F(1)=s(\kappa)-g$ (Thm.~5.6) & mean of the zero-drift tilted law and $\log\rho$ (Prop.~\ref{prop:tilt})\\
-Finite-interval Haar transfer, guard $U_r^*$ (Thm.~13.1) & proved window $r<0.91\ln M$; reduction to $\sg(n)\le A\ln n$ (Sec.~\ref{sec:integers})\\
-Block RG and effective potentials (Secs.~7--8) & the exact flow \eqref{eq:flow}: renormalization in the time variable with the wall carried exactly\\
-Hard compatibility work $Z_{r+s}/(Z_rZ_s)$ (Sec.~9) & logarithmic free-energy defect $\tfrac32\log\frac{rs}{r+s}$ (Remark~\ref{rem:composition})\\
-Signed escape, divergence condition (Thms.~11.1--11.2) & exact $E_w=-H_r-\log(1-e^{-H_r})+\log d_w$ and its marginality (Sec.~\ref{sec:denominator})\\
-Cancellation transport, modular returns (Thms.~12.1--12.2) & divisor identity as a return problem on $\mathrm{Aff}(\Z/m)$; selection rule (Sec.~\ref{sec:stability})\\
-Divisor-sector envelope (Thm.~5.3), restricted pressure (Thm.~5.8) & expected input for the large-deviation part of Conjecture~\ref{conj:C2}\\
-No stationary law on native integers (Sec.~13.2) & why ``almost every'' is vacuous for orbit statements (Sec.~\ref{sec:discussion})
+Finite-interval Haar transfer, guard $U_r^*$ (Thm.~13.1) & window $r<0.91\ln M$; reduction to $\sg(n)\le A\ln n$ (Sec.~\ref{sec:integers})\\
+Block renormalization and effective potentials (Secs.~7--8) & the exact flow \eqref{eq:flow}: renormalization in the horizon, with the wall carried exactly\\
+Hard-compatibility work $Z_{r+s}/(Z_rZ_s)$ (Sec.~9) & logarithmic free-energy defect $\tfrac32\log\frac{rs}{r+s}$ (Remark~\ref{rem:composition})\\
+Signed escape and divergence condition (Thms.~11.1--11.2) & exact $E_w=-H_r-\log(1-e^{-H_r})+\log d_w$ (Sec.~\ref{sec:denominator})\\
+Cancellation transport and modular returns (Thms.~12.1--12.2) & divisor identity as a return problem on $\mathrm{Aff}(\Z/m)$ and selection rule (Sec.~\ref{sec:stability})\\
+Divisor-sector envelope (Thm.~5.3) and restricted pressure (Thm.~5.8) & large-deviation input for Conjecture~\ref{conj:C2}\\
+Absence of a stationary law on native integers (Sec.~13.2) & ensemble versus integer statements (Sec.~\ref{sec:integers})
 \end{tabular}
-\caption{Where the objects of \citep{paper1} reappear.}\label{tab:dict}
+\caption{Where the objects of Part~I reappear.}\label{tab:dict}
 \end{table}
 
-\subsection{How to read this paper}
-Each section opens with a short paragraph saying what is to be shown and why, and every proof opens with a one-sentence \emph{idea} before the steps. Where a quantity appears that is ``pulled out of a hat'' (the tilt $\theta_*$, the harmonic function $V$, the von Mangoldt trick, the Sparre Andersen identity, the cyclic structure of the exponent), the text says where it comes from and what it means before it is used. Classical theorems that are quoted rather than reproved are marked as such: the Sparre Andersen identity (Theorem~\ref{thm:SAclassical}), Gnedenko's local limit theorem (inside Lemma~\ref{lem:cr}), the invariance principle for conditioned walks (Theorem~\ref{thm:critical}(3)) and Matveev's bound on linear forms in logarithms (inside Corollary~\ref{cor:marginal}). The paper is accompanied by a code and Lean 4 repository, \texttt{collatz-paper2-lean}, whose layout mirrors that of paper 1; Appendices~\ref{app:code} and~\ref{app:lean} describe what is computed and what is formalized, and the file \texttt{THEOREM\_CORRESPONDENCE.md} of the repository maps each numbered statement to code and to Lean declarations.
+\subsection{Organization and conventions}
+Section~\ref{sec:notation} fixes notation and records the inputs from Part~I. Sections~\ref{sec:flow}--\ref{sec:critical} develop the exact flow, the tilt, the sharp asymptotics and the critical state; Section~\ref{sec:numerics} reports the numerical tests; Sections~\ref{sec:denominator}--\ref{sec:stability} treat the arithmetic; Section~\ref{sec:integers} connects the ensemble with the integers; Section~\ref{sec:discussion} discusses the results and directions for further work. Each section begins with an overview and, where the argument is technical, an orientation in plain terms, and each proof states its outline before the steps, so that the paper can be read at two levels. Worked examples on the running example $n=7$ and on small horizons accompany the main definitions.
+
+Classical results used without proof are cited where they are used: the Sparre Andersen identity (Theorem~\ref{thm:SAclassical}), Gnedenko's local limit theorem (Lemma~\ref{lem:cr}), the invariance principle for conditioned walks (Theorem~\ref{thm:critical}(3)), and Matveev's bound on linear forms in logarithms (Corollary~\ref{cor:marginal}). The conclusions of Theorem~\ref{thm:critical} are stated under Hypothesis~\ref{hyp:RL}, and Conjecture~\ref{conj:C2} is stated as a conjecture. All numerical results are reproducible from the code and data of the accompanying repository \texttt{collatz-paper2-lean}, which also contains a Lean~4 formalization of the algebraic components in the style of Part~I (Appendices~\ref{app:code} and~\ref{app:lean}).

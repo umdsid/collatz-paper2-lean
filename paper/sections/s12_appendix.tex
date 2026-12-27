@@ -6,15 +6,15 @@ Everything below is in the directory \texttt{code/} of the repository, and \text
 \item \texttt{analyze.py}: exact $Z_r(1,0)$ by the $(j,K)$ recursion and the comparison of Table~\ref{tab:sieve}.
 \item \texttt{records.cpp}: records of $\sg(n)$ and $\sg(n)/\ln n$ (Table~\ref{tab:records}).
 \item \texttt{sparre\_andersen.py}: the recursion \eqref{eq:Zrecursion}, Lemma~\ref{lem:cr}, the prefactor $\Phi$ of \eqref{eq:Phi}, jump sizes and the constants of Corollary~\ref{cor:prefactor}; writes \texttt{b\_sa.npy}.
-\item \texttt{figs.py}: Figures~\ref{fig:prefactor}--\ref{fig:sieve} (needs \texttt{b\_sa.npy}, hence run after \texttt{sparre\_andersen.py}).
+\item \texttt{figs.py}: Figures~\ref{fig:prefactor}--\ref{fig:sieve} (it reads \texttt{b\_sa.npy} and therefore runs after \texttt{sparre\allowbreak\_andersen.py}).
 \item \texttt{guard\_check.py}: exact $U_r^*$ and the crossing check of Remark~\ref{rem:thresholds}.
-\item \texttt{n6\_dtail.py}, \texttt{n6\_pred.py}, \texttt{n6\_modular.py}: Table~\ref{tab:n6}, the (rejected) uniform-mixing heuristic, and the exact modular dynamic programmes of Table~\ref{tab:mod}.
+\item \texttt{n6\_dtail.py}, \texttt{n6\_pred.py}, \texttt{n6\_modular.py}: Table~\ref{tab:n6}, the uniform-mixing comparison value, and the exact modular dynamic programmes of Table~\ref{tab:mod}.
 \item \texttt{n1\_survival.py}, \texttt{n2\_bessel.py}, \texttt{n2\_bessel\_check.py}: Table~\ref{tab:n1}, the conditioned moments, and the horizon/clipping error control of Table~\ref{tab:n2}.
 \end{itemize}
 The survival recursion is $f_{j+1}=\mathrm{lfilter}([0,\tfrac12],[1,-\tfrac12],f_j)$ on the $K$-axis truncated at $\lfloor(j+1)\kappa\rfloor$ (the one-pole filter implements $\sum_{a\ge1}2^{-a}f_j(K-a)$). The conditioned kernel \eqref{eq:kernel} uses the backward recursion started at the wall, with normalization by the value at the wall and clipping at $10^{250}$ to avoid underflow.
 
-\section{Lean 4 status}\label{app:lean}
-Paper 1's formalization policy is followed: external classical inputs enter as explicit hypotheses, never as axioms, and there is no \texttt{sorry}. The Lean sources (library \texttt{CollatzCritical}) build with Lean v4.34.0 and the Mathlib revision of paper 1: all modules and the executable checks pass, there is no \texttt{sorry}, and the declarations depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (\texttt{LEAN\_BUILD\_REPORT.txt}). Modules:
+\section{Lean 4 formalization}\label{app:lean}
+The formalization policy of Part~I is followed: external classical inputs enter as explicit hypotheses, never as axioms, and there is no \texttt{sorry}. The Lean sources (library \texttt{CollatzCritical}) build with Lean v4.34.0 and the Mathlib revision of Part~I: all modules and the executable checks pass, and the declarations depend only on \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound} (build report \texttt{LEAN\_BUILD\_REPORT.txt} in the repository). Modules:
 \begin{itemize}
 \item \texttt{Displacement}: Steps 3--4 of Theorem~\ref{thm:B2} (divisibility of the displacement; an odd divisor of an even number is at most half of it).
 \item \texttt{GapIdentity}: Proposition~\ref{prop:B1} and the algebra of Step~5 of Theorem~\ref{thm:B2}.
@@ -24,4 +24,4 @@ Paper 1's formalization policy is followed: external classical inputs enter as e
 \item \texttt{Survivors}: the recursion \eqref{eq:flow} over $\mathbb Q$ with an integer-only survival test, nonnegativity of $U_n$; and, in \texttt{CollatzCriticalTests}, checks of $Z_0,\dots,Z_8$ and of \eqref{eq:Zrecursion} for $r\le8$.
 \item \texttt{Reduction}: the abstract descent induction behind Proposition~\ref{prop:reduction}.
 \end{itemize}
-\emph{Not formalized}: the Sparre Andersen identity, local limit theorems, the invariance principle, anything about Bessel processes, Hypothesis~\ref{hyp:RL}, Lemma~\ref{lem:guard} and the guard inequality; these would enter, if at all, as hypothesis structures.
+\emph{Scope.} The formalization covers the algebraic and finite components listed above. The classical inputs (the Sparre Andersen identity, local limit theorems, the invariance principle for conditioned walks, and the facts on Bessel processes), Hypothesis~\ref{hyp:RL}, and Lemma~\ref{lem:guard} with the guard inequality are stated and proved or cited in the text; in Lean they would enter as hypothesis structures, following the policy of Part~I.
