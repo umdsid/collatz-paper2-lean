@@ -1,0 +1,96 @@
+\section{Stability under the arithmetic perturbation}\label{sec:stability}
+\noindent\textbf{The renormalization-group question.} The exact flow of Section~\ref{sec:flow} is \emph{blind} to the arithmetic of the affine blocks: it sees only the valuations. Arithmetic enters through two objects in \eqref{eq:Er}: the translation term $-\log(1-e^{-H_r})$, and the common divisor $\log d_w$. In the language of the renormalization group the question is whether these are \emph{irrelevant} perturbations of the fixed point $\nu$ (they die out under the flow and leave the fixed-point statistics unchanged) or \emph{relevant} ones (they grow and change the phase). We show that the first is irrelevant, and that the second is constrained by exact arithmetic selection rules; whether it is irrelevant is Conjecture~\ref{conj:C2}.
+
+\subsection{The translation term is irrelevant}
+\noindent\textbf{Idea.} We must show that $e^{-H_n}$ is summable along a typical critical history, so that $H_r\to\infty$ and $-\log(1-e^{-H_r})\to0$. The tool is an \emph{exponential martingale}, which converts the Green function (expected total time spent near the wall) into a bound by the exponential moment of the overshoot that we already control (Proposition~\ref{prop:V}).
+\begin{proposition}[Irrelevance of the translation term]\label{prop:translation}
+Let $\nu$ be the Doob transform of Theorem~\ref{thm:critical}(2); its definition needs only Proposition~\ref{prop:V}, not RL. Then $\E_\nu\sum_{n\ge0}e^{-H_n}<\infty$. Consequently $H_r\to\infty$ $\nu$-a.s., $C_w/3^r=\frac13\sum_{i<r}e^{-H_i}$ is bounded by an a.s.\ finite random variable, and
+\[
+E_w+H_r-\log d_w=-\log\big(1-e^{-H_r}\big)\longrightarrow0\qquad\nu\text{-a.s.}
+\]
+\end{proposition}
+\begin{proof}
+\emph{Step 1 (an exponential martingale).} Fix $0<\lambda<\min(1,\lambda_0)$ and put $W_j=e^{-\lambda Y_j}$ for the walk $Y_j=S_j$ started at $0$ under $\Ps$, and $M_\lambda=\Es e^{-\lambda X}$. This is finite since $\lambda<\lambda_0$ (Proposition~\ref{prop:tilt}(3)), and $M_\lambda>1$ by Jensen's inequality, because $\Es X=0$ and $X$ is non-degenerate ($e^{-\lambda x}$ is strictly convex). Since the increment $X_{j+1}$ is independent of $\mathcal F_j$, $\Es[W_{j+1}\mid\mathcal F_j]=M_\lambda W_j$.
+
+\emph{Step 2 (an identity for the stopped process).} Let $\tau=\tau_0$. The event $\{\tau>j\}$ lies in $\mathcal F_j$ and $W_{(j+1)\wedge\tau}-W_{j\wedge\tau}=\mathbf 1\{\tau>j\}(W_{j+1}-W_j)$. Taking expectations and conditioning on $\mathcal F_j$, $\Es[W_{(j+1)\wedge\tau}]-\Es[W_{j\wedge\tau}]=(M_\lambda-1)\Es[W_j;\tau>j]$. Summing over $j<n$,
+\[
+\Es\big[W_{n\wedge\tau}\big]-1=(M_\lambda-1)\sum_{j<n}\Es\big[e^{-\lambda Y_j};\tau>j\big].
+\]
+\emph{Step 3 (bounding the left side uniformly in $n$).} On $\{\tau\le n\}$, $W_{n\wedge\tau}=e^{-\lambda Y_\tau}=e^{\lambda O}\ge1$; on $\{\tau>n\}$, $Y_n\ge0$ so $W_n\le1\le e^{\lambda O}$. Hence $\Es W_{n\wedge\tau}\le\Es e^{\lambda O}\le M_O(\lambda)$ by Proposition~\ref{prop:V}(1) (here $\tau<\infty$ a.s.\ is used). Letting $n\to\infty$,
+\begin{equation}\label{eq:green}
+\sum_{n\ge0}\Es\big[e^{-\lambda S_n};\ \tau_0>n\big]\le\frac{M_O(\lambda)}{M_\lambda-1}<\infty .
+\end{equation}
+\emph{Step 4 (transfer to $\nu$).} By the definition of the Doob transform, $\E_\nu f(H_n)=\Es[f(S_n)V(S_n);\tau_0>n]/V(0)$. Using $V(z)\le z+h\kappa$, $e^{-z}V(z)\le C_\lambda e^{-\lambda z}$ with $C_\lambda=\sup_{z\ge0}(z+h\kappa)e^{-(1-\lambda)z}<\infty$. By \eqref{eq:green}, $\E_\nu\sum_ne^{-H_n}\le C_\lambda M_O(\lambda)/(V(0)(M_\lambda-1))<\infty$. A nonnegative random variable with finite mean is a.s.\ finite, so the series converges and $e^{-H_n}\to0$. Finally $C_w/3^r=\sum_{i=1}^r3^{-i}2^{K_{i-1}}=\frac13\sum_{j=0}^{r-1}e^{-H_j}$ (as $2^{K_j}/3^j=e^{-H_j}$), and the last display is \eqref{eq:Er}.
+\end{proof}
+\noindent This replaces an assumption of the first version of the paper (a unit-interval Green function bound) by an argument whose only inputs are the memorylessness of the geometric law and the exponential moment of the overshoot. Hence, under $\nu$,
+\begin{equation}\label{eq:Efinal}
+E_w=-H_r+\log d_w+o(1),\qquad H_r\asymp\sigma\sqrt r,
+\end{equation}
+and all of the arithmetic perturbation is carried by $\log d_w$.
+
+\subsection{The common divisor: an identity, a selection rule, a conjecture}
+\noindent\textbf{Setting.} For a modulus $m$ coprime to $6$, let $F_w$ be the affine map $x\mapsto2^{-K}(3^rx+C_w)$ on $\Z/m\Z$. It is well defined because $2$ is invertible mod $m$, and it is the composition of the maps $x\mapsto2^{-a_i}(3x+1)$, i.e.\ the Collatz block read modulo $m$. Note that $d_w$ itself is coprime to $6$: $d_w\mid G_w=|3^r-2^K|$, and $3^r-2^K$ is odd and not divisible by $3$.
+\begin{proposition}[Divisor identity]\label{prop:C2id}
+For any probability law $\Prob'$ on words of length $r$,
+\[
+\E'\log d_w=\sum_{m\ge5,\ (m,6)=1}\Lambda(m)\,\Prob'\big(F_w=\mathrm{id}\text{ on }\Z/m\Z\big),
+\]
+where $\Lambda$ is the von Mangoldt function ($\Lambda(p^k)=\log p$, and $0$ otherwise).
+\end{proposition}
+\begin{proof}
+\emph{The trick.} The identity $\log n=\sum_{m\mid n}\Lambda(m)$ turns a logarithm of an integer into a sum over its prime-power divisors, so that the expectation of $\log d_w$ becomes a sum over moduli of the probabilities that $m$ divides $d_w$. (It is the Mellin-transform pair $-\zeta'/\zeta=\sum\Lambda(m)m^{-s}$ in disguise: $\zeta(s)\cdot(-\zeta'/\zeta)=-\zeta'$.)
+
+\emph{Step 1.} For each word, $\log d_w=\sum_{m\mid d_w}\Lambda(m)$. Only $m$ coprime to $6$ contribute, since $d_w$ is. Taking $\E'$ and exchanging the finite sums gives $\E'\log d_w=\sum_m\Lambda(m)\Prob'(m\mid d_w)$.
+
+\emph{Step 2 ($m\mid d_w\iff F_w=\mathrm{id}$).} For $m$ coprime to $6$: $m\mid d_w\iff m\mid G_w\text{ and }m\mid C_w$. Now $F_w(x)-x=2^{-K}\big((3^r-2^K)x+C_w\big)$ in $\Z/m$. If $m\mid G_w$ and $m\mid C_w$ this vanishes for every $x$. Conversely, if it vanishes for all $x$, take $x=0$ to get $m\mid C_w$ and then $x=1$ to get $m\mid3^r-2^K=\pm G_w$.
+\end{proof}
+The Lean module \texttt{CollatzCritical/Divisor.lean} proves the finite-sum exchange of Step~1 for an arbitrary finite family of words, given the divisor-sum identity for $\log$ from Mathlib.
+
+\noindent This is paper 1's cancellation-transport and modular-return mechanism (Theorems~12.1--12.2) read at the level of the ensemble: ``$m$ divides $d_w$'' means that the block is the \emph{identity} on $\Z/m$, i.e.\ it returns every residue class to itself. The multiplier of $F_w$ is $3^r2^{-K}\in(\Z/m)^\times$, and this gives an exact arithmetic obstruction that a naive mixing heuristic misses.
+\begin{proposition}[Selection rule]\label{prop:selection}
+Let $m$ be coprime to $6$ and $\langle2\rangle_m\le(\Z/m)^\times$ the subgroup generated by $2$. If $m\mid d_w$ for a word $w$ of length $r$, then $3^r\in\langle2\rangle_m$. Consequently, if $3^r\notin\langle2\rangle_m$ then $\Prob'(m\mid d_w)=0$ for \emph{every} law $\Prob'$ on words of length $r$.
+\end{proposition}
+\begin{proof}
+$m\mid d_w$ implies $m\mid G_w$, i.e.\ $3^r\equiv2^K\pmod m$, and $2^K\in\langle2\rangle_m$.
+\end{proof}
+\begin{example}[The prime $7$, worked out]\label{ex:mod7}
+The powers of $2$ modulo $7$ are $1,2,4,1,2,4,\dots$, so $\langle2\rangle_7=\{1,2,4\}$. The powers of $3$ modulo $7$ are
+\[
+\begin{array}{c|cccccccc}
+r&1&2&3&4&5&6&7&8\\\hline
+3^r\bmod7&3&2&6&4&5&1&3&2
+\end{array}
+\]
+(period $6$; $3$ is a primitive root mod $7$). For odd $r$ the residues are $\{3,6,5\}$, disjoint from $\{1,2,4\}$; for even $r$ they are $\{2,4,1\}=\langle2\rangle_7$. Hence \emph{$7\nmid 3^r-2^K$ for every odd $r$ and every $K$}: whenever the length of the word is odd, $d_w$ is never divisible by $7$, whatever the valuations. The same holds for $m=17$ and $m=49$, and for every $m$ with $3^r\notin\langle2\rangle_m$ for the given $r$. The density of $r$ for which the rule permits $m\mid d_w$ is $|\langle2\rangle_m|/|\langle2,3\rangle_m|$. Thus $\E\log d_w$ is not a smooth function of $r$ but is modulated by arithmetic periodicities; an average over $\langle2,3\rangle_m$ (which gave $\E\log d_w\approx0.243$ from prime powers $m\le20000$) averages over this modulation and is \emph{not} the right comparison: it was our first guess and it is wrong. The Lean module \texttt{CollatzCritical/Selection.lean} proves the case $m=7$.
+\end{example}
+\paragraph{Exact modular dynamic programme.} The affine state is an \emph{exact} Markov augmentation of the flow: adjoin $C_j\bmod m$ to $(H_j,K_j)$ with the update $C_{j+1}=3C_j+2^{K_j}$. For fixed $m$ the survivor law of $(K_r,C_r\bmod m)$ can be computed exactly by dynamic programming over $(K,c)$ (a one-pole filter in $K$), and $\Prob_{\mu_r}(m\mid d_w)=\sum_{K:\,3^r\equiv2^K\ (m)}\Prob(K_r=K,\,C_r\equiv0)/Z_r$. Table~\ref{tab:mod} gives the results, which confirm the selection rule exactly (the zeros are exact zeros, not small numbers).
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rcccccc}
+$r$ & 100 & 101 & 102 & 103 & 200 & 201\\ \hline
+$m=5$ & 0.0511 & 0.0519 & 0.0435 & 0.0509 & 0.0541 & 0.0452\\
+$m=7$ & 0.0478 & 0 & 0.0443 & 0 & 0.0504 & 0\\
+$m=17$ & 0.0067 & 0 & 0.0077 & 0 & 0.0085 & 0\\
+$m=49$ & 0.0003 & 0 & 0.0028 & 0 & 0.0025 & 0\\ \hline
+$\sum_{m\le100}\Lambda(m)\Prob(m\mid d_w)$ & 0.256 & 0.155 & & & 0.307 & 0.157
+\end{tabular}
+\caption{Exact $\Prob_{\mu_r}(m\mid d_w)$ for selected prime powers $m$, and the partial sum of $\E_{\mu_r}\log d_w$ over all prime powers $m\le100$ coprime to $6$.}\label{tab:mod}
+\end{table}
+The partial sums show that the contribution of small moduli alone is $\approx0.26$--$0.31$ for even $r$ and $\approx0.16$ for odd $r$. They are consistent with the Monte Carlo means of Table~\ref{tab:n6} ($0.31$--$0.32$ at $r=100,200$; $0.16$ at $r=25$), which include all moduli.
+\begin{conjecture}[Tightness of the common divisor]\label{conj:C2}
+$\sup_r\E_{\mu_r}\log d_w<\infty$, and $\log d_w$ is tight under $\nu$. Moreover $\mu_r(\log d_w\ge\varepsilon r)\le e^{-c(\varepsilon)r}$.
+\end{conjecture}
+We expect the last statement to follow from the sector counts of \citep{paper1} (Theorem~5.3: the weights of sectors $D\le e^{(g-\varepsilon)r}$ are exponentially suppressed relative to $\rho^r$), but we have not carried it out. The first two statements need uniform estimates over moduli up to $e^{cr}$, not fixed-modulus mixing: a spectral gap of the affine walk on $\mathrm{Aff}(\Z/m)$ of size $\gtrsim1/\log m$ together with control of the selection-rule phase, a sum--product type input that we have not attempted.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrr}
+$r$ & 25 & 50 & 100 & 200 & 400\\ \hline
+$\E^*\log d$ (survivors) & 0.164 & 0.315 & 0.307 & 0.320 & 0.323\\
+$\E_{\mu_r}\log d$ & 0.182 & 0.308 & 0.263 & 0.323 & 0.358\\
+median & 0 & 0 & 0 & 0 & 0\\
+90th percentile & 0 & $\log5$ & $\log5$ & $\log5$ & $\log5$\\
+99th percentile & 3.22 & 4.34 & 4.21 & 4.44 & 4.44
+\end{tabular}
+\caption{Monte Carlo (N6): $60\,000$ survivor words per length drawn from $\Ps$ by rejection, $d_w=\gcd(G_w,C_w)$ computed in exact integer arithmetic; the second row reweights by $e^{-\theta_*H_r}$ to obtain $\mu_r$ (noisier). Rare words with $D_w=1$ (so $d_w=G_w$) produce the maxima (e.g.\ $\log d=27.5$ at $r=25$) and are the $D=1$ sector of \citep{paper1}.}\label{tab:n6}
+\end{table}
+Table~\ref{tab:n6} is evidence for Conjecture~\ref{conj:C2}, not a proof. The augmented chain $(H_j,K_j,C_j\bmod m)$ is the natural arena for a renormalization treatment that keeps the selection rules instead of averaging them away; carrying out such a treatment for the mixed moduli $m$ simultaneously is the natural continuation.

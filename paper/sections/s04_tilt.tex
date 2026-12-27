@@ -1,0 +1,61 @@
+\section{The zero-drift tilt}\label{sec:tilt}
+\noindent\textbf{The problem and the idea.} The walk of Proposition~\ref{prop:dict} has negative drift, $\E X=g-2h=-\log\tfrac43\approx-0.288$ (the mean of $a$ is $2$, and $2h>g$). Staying nonnegative for $r$ steps is therefore a large-deviation event and $Z_r(1,0)$ decays exponentially. The classical way to handle this (Cram\'er; also called \emph{exponential tilting} or \emph{Esscher transform}) is to change the probability so that the unlikely behaviour becomes typical: reweight each path by $e^{\theta S_n}$ for a suitable $\theta$, so that under the new law the walk has \emph{zero} drift. The price of the change of measure is explicit (an exponential factor $\rho^n$ and a weight $e^{-\theta S_n}$ that depends on the endpoint), and what is left after paying it is a centered walk with a wall, which is a classical object (Section~\ref{sec:critical}). The point of this section is that, for Collatz valuations, every quantity in this scheme is explicit, and that the normalizer $\rho$ is exactly the pressure $e^{F(1)}$ of paper 1.
+
+\medskip\noindent\textbf{Why this particular tilt.} Let $\varphi(\theta)=\E e^{\theta X}$. Summing the geometric series $\sum_{k\ge1}2^{-k}e^{\theta(g-hk)}=e^{\theta g}\sum_k2^{-(1+\theta)k}$,
+\begin{equation}\label{eq:mgf}
+\varphi(\theta)=\frac{e^{\theta g}}{2^{1+\theta}-1}\qquad(\theta>-1).
+\end{equation}
+Reweighting the law of one step by $e^{\theta x}/\varphi(\theta)$ gives a new step distribution whose mean is $(\log\varphi)'(\theta)$ (differentiate $\log\varphi$: the derivative of a log moment-generating function is the tilted mean). We want that mean to be zero, i.e.\ we want the critical point of $\log\varphi$. This is the value $\theta_*$ below.
+
+\begin{proposition}[Tilt identity]\label{prop:tilt}
+\begin{enumerate}
+\item $\log\varphi$ is strictly convex on $(-1,\infty)$ and attains its minimum at
+\[
+\theta_*=\log_2\!\Big(\frac{\kappa}{\kappa-1}\Big)-1\approx0.43803,\qquad\text{characterized by } 2^{1+\theta_*}=\frac{\kappa}{\kappa-1}.
+\]
+\item $\displaystyle\rho:=\varphi(\theta_*)=(\kappa-1)\,e^{\theta_*g}=\exp\big(s(\kappa)-g\big)=e^{F(1)}\approx0.946505$, where $s(k)=k\log k-(k-1)\log(k-1)$.
+\item Define $\Ps$ on $\mathcal F_n=\sigma(a_1,\dots,a_n)$ by $\dd\Ps/\dd\Prob|_{\mathcal F_n}=\rho^{-n}e^{\theta_*S_n}$. Under $\Ps$ the $a_i$ are i.i.d.\ \emph{geometric},
+\[
+\Ps(a=k)=\kappa^{-1}(1-\kappa^{-1})^{k-1}\qquad(k\ge1),
+\]
+with mean $\kappa$. The step $X$ is centered, $\Es X=0$, with variance $\sigma^2=g(g-h)=\log3\,\log\tfrac32\approx0.44545$ and exponential moments of all orders $<\lambda_0:=h^{-1}\log\frac\kappa{\kappa-1}\approx1.438$ in the direction $-X$.
+\item For all $n\ge0$ and $y\ge0$,
+\begin{equation}\label{eq:tiltid}
+U_n(y)=\rho^n\,e^{\theta_*y}\ \Es\big[e^{-\theta_*(y+S_n)};\ \tau_y>n\big]\ \le\ \rho^n e^{\theta_*y}.
+\end{equation}
+In particular $Z_r(1,0)\le\rho^r=e^{rF(1)}$ for every $r\ge0$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(1) \emph{Convexity.} $\log\varphi$ is the logarithm of a moment generating function of a non-degenerate random variable, hence strictly convex (H\"older's inequality). \emph{Critical point.} From \eqref{eq:mgf}, $\log\varphi(\theta)=\theta g-\log(2^{1+\theta}-1)$, so
+\[
+(\log\varphi)'(\theta)=g-h\,\frac{2^{1+\theta}}{2^{1+\theta}-1}.
+\]
+This vanishes iff $\dfrac{2^{1+\theta}}{2^{1+\theta}-1}=\dfrac gh=\kappa$, i.e.\ iff $2^{1+\theta}=\kappa(2^{1+\theta}-1)$, i.e.\ $2^{1+\theta}(\kappa-1)=\kappa$, which is the stated value. (Numerically $\kappa/(\kappa-1)=2.70951$, $\log_22.70951=1.43803$.)
+
+(2) From $2^{1+\theta_*}-1=\frac\kappa{\kappa-1}-1=\frac1{\kappa-1}$ and \eqref{eq:mgf}, $\rho=(\kappa-1)e^{\theta_*g}$. To compare with $s(\kappa)-g$, note $g=\kappa h$ and, from the definition of $\theta_*$, $h\theta_*=\log\kappa-\log(\kappa-1)-h$. Hence $\theta_*g=\kappa\,h\theta_*=\kappa\log\kappa-\kappa\log(\kappa-1)-g$ and
+\[
+\begin{aligned}\log\rho&=\log(\kappa-1)+\kappa\log\kappa-\kappa\log(\kappa-1)-g\\&=\kappa\log\kappa-(\kappa-1)\log(\kappa-1)-g=s(\kappa)-g .\end{aligned}
+\]
+This equals $F(1)$: in paper 1, $F(\beta)=\max_{1\le k\le\kappa}[s(k)-\beta kh]$, and at $\beta=1$ the unconstrained maximizer of $s(k)-kh$ is $k=2$ (the derivative is $\log\frac k{k-1}-h$), which lies \emph{above} the allowed range $k\le\kappa$, so the maximum over $[1,\kappa]$ is at the endpoint $k=\kappa$, giving $s(\kappa)-\kappa h=s(\kappa)-g$.
+
+(3) \emph{The tilted step law.} By definition of the change of measure the one-step law is $\Ps(a=k)=2^{-k}e^{\theta_*(g-hk)}/\rho=(e^{\theta_*g}/\rho)\,2^{-(1+\theta_*)k}$, i.e.\ geometric with ratio $q=2^{-(1+\theta_*)}=(\kappa-1)/\kappa$ (by (1)); a geometric law on $\{1,2,\dots\}$ with ratio $q$ has success probability $1-q=\kappa^{-1}$ and mean $1/(1-q)=\kappa$. The normalization is automatic: $\varphi(\theta_*)=\rho$ is, by construction, the sum of the unnormalized weights. Therefore $\Es X=g-h\kappa=0$, which is the defining property of $\theta_*$. The variance of a geometric variable with ratio $q$ is $q/(1-q)^2=\kappa(\kappa-1)$, so $\sigma^2=h^2\kappa(\kappa-1)=(h\kappa)(h\kappa-h)=g(g-h)$. The exponential moment $\Es e^{-\lambda X}=e^{-\lambda g}\Es e^{\lambda ha}$ is finite iff $e^{\lambda h}q<1$, i.e.\ $\lambda<h^{-1}\log\frac1q=\lambda_0$.
+
+(4) \emph{Undoing the tilt.} By (3), for every event $E\in\mathcal F_n$, $\Prob(E)=\Es[\rho^ne^{-\theta_*S_n};E]$. Write $e^{-\theta_*S_n}=e^{\theta_*y}e^{-\theta_*(y+S_n)}$ and take $E=\{\tau_y>n\}$. On this event $y+S_n\ge0$, so $e^{-\theta_*(y+S_n)}\le1$, and $\Es[\,\cdot\,;\tau_y>n]\le\Ps(\tau_y>n)\le1$. This gives \eqref{eq:tiltid}; for $y=0$ it is $Z_r(1,0)\le\rho^r$ by Proposition~\ref{prop:dict}.
+\end{proof}
+\noindent\emph{What the proposition says in words.} After paying the exponential cost $\rho^n$ for removing the drift, the survivor ensemble is the \emph{centered} walk, killed when it goes negative, weighted by $e^{-\theta_*\times(\text{terminal height})}$ (and $e^{\theta_*y}$ for the starting height). Histories that end high are penalized exponentially, so the weight concentrates on terminal heights of order $1$; this is the mechanism behind the $r^{-3/2}$ law of Section~\ref{sec:SA}. The mean $\kappa$ of the tilted law is paper 1's fluid optimizer $k_*(1)=\kappa$, and $\rho=e^{F(1)}$ is its pressure; what is new here is that this optimizer is exactly the zero-drift tilt (so the ``fluid phase'' of paper 1 \emph{is} the critical walk), and that \eqref{eq:tiltid} gives a rigorous bound at \emph{finite} $r$ (paper 1 proves the limit, not a bound for every $r$).
+
+\begin{lemma}[Terminal-lattice decomposition]\label{lem:terminal}
+With $\theta_r=\{r\kappa\}$,
+\begin{equation}\label{eq:terminal}
+Z_r(1,0)=\rho^r\sum_{m\ge0}e^{-\theta_*h(\theta_r+m)}\ \Ps\big(\tau_0>r,\ H_r=h(\theta_r+m)\big),
+\end{equation}
+and, without the survival constraint,
+\begin{equation}\label{eq:terminal2}
+\Prob(H_r>0)=\rho^r\sum_{m\ge0}e^{-\theta_*h(\theta_r+m)}\ \Ps\big(H_r=h(\theta_r+m)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Take $y=0$ in \eqref{eq:tiltid} and split the expectation according to the value of $H_r=S_r$. By \eqref{eq:lattice} the possible nonnegative values are $h(\theta_r+m)$ with $m=\lfloor r\kappa\rfloor-K_r\in\{0,1,2,\dots\}$ (a negative $m$ would give a negative height, and $\theta_r>0$ rules out $H_r=0$). On the event $\{H_r=h(\theta_r+m)\}$ the factor $e^{-\theta_*S_r}$ is the constant $e^{-\theta_*h(\theta_r+m)}$, which gives \eqref{eq:terminal}. For \eqref{eq:terminal2} perform the same change of measure for the event $\{H_r>0\}$ without the killing constraint.
+\end{proof}
+\noindent The factor $e^{-\theta_*h(\theta_r+m)}$ is the reason $\theta_r$ survives in the large-$r$ asymptotics: the terminal height is not a continuous variable, it lives on a lattice whose offset $\theta_r$ jumps around quasi-periodically with $r$, and the weight depends on that offset. This is the (only) mechanism by which the arithmetic of $\kappa$ reaches the sharp asymptotics.

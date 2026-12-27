@@ -1,0 +1,44 @@
+% Article-class entry point; follows the layout of paper 1.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,textwidth=126.53mm,textheight=193.31mm,centering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,graphicx}
+\usepackage{flafter}
+\usepackage{microtype}
+\usepackage[numbers]{natbib}
+\usepackage{xurl}
+\usepackage[colorlinks=true,citecolor=blue,urlcolor=blue,linkcolor=blue]{hyperref}
+\input{definitions}
+\title{An exact renormalization flow for Collatz survivor histories:\\ the critical state and its arithmetic perturbations}
+\author{Siddharth Sharma\\[2pt]\small\href{mailto:ssharma6@terpmail.umd.edu}{\texttt{ssharma6@terpmail.umd.edu}}}
+\date{}
+\hypersetup{pdftitle={An exact renormalization flow for Collatz survivor histories},pdfauthor={Siddharth Sharma}}
+\begin{document}
+\raggedbottom
+\allowdisplaybreaks[2]
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\setlength{\intextsep}{12pt plus 3pt minus 3pt}
+\setlength{\floatsep}{12pt plus 3pt minus 3pt}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{3}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+\maketitle
+\begin{abstract}\input{abstract}\end{abstract}
+\noindent\textit{Keywords:} Collatz dynamics, killed random walks, Polchinski flow, critical state, arithmetic denominators.
+\input{sections/s01_intro}
+\input{sections/s02_notation}
+\input{sections/s03_flow}
+\input{sections/s04_tilt}
+\input{sections/s05_SA}
+\input{sections/s06_critical}
+\input{sections/s07_numerics}
+\input{sections/s08_denominator}
+\input{sections/s09_stability}
+\input{sections/s10_integers}
+\input{sections/s11_discussion}
+\input{sections/s12_appendix}
+\input{references}
+\end{document}

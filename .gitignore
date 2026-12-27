@@ -1,0 +1,11 @@
+.lake/
+build/
+build_lean_*.log
+*.aux
+*.log
+*.out
+*.pdf.tmp
+code/*.npy
+code/bj.h.bak
+paper/main.pdf
+__pycache__/

@@ -1,0 +1,82 @@
+\section{Numerical tests}\label{sec:numerics}
+All computations below are reproducible with the code in the electronic appendix (Appendix~\ref{app:code}). Nothing in this section is a proof; deterministic integer data are compared with probabilistic predictions and no statistical significance is claimed for any such comparison.
+
+\subsection{Exactness checks and the prefactor (N1)}
+We computed $Z_r(1,0)$ in double precision by the forward recursion on $(j,K)$ with weights $2^{-a}$, up to $r=12\,000$. For $r\le12$ the values agree with brute-force enumeration ($|\Om_r|=30,476,8045$ at $r=6,9,12$; $Z_{12}=0.0521240234375$). Three further checks:
+\begin{enumerate}
+\item \emph{Sparre Andersen.} The coefficients $b_r$ computed from the negative-binomial distribution functions through \eqref{eq:SA} agree with $\rho^{-r}Z_r(1,0)$ from the dynamic programme with maximum relative error $4.4\times10^{-13}$ over $r\le12\,000$.
+\item \emph{Lemma~\ref{lem:cr}.} $r^{3/2}c_r$ against $A(\{r\kappa\})$: $1.273$ vs $1.361$ ($r=100$), $1.1706$ vs $1.1813$ ($1000$), $1.2342$ vs $1.2363$ ($5000$), $1.3380$ vs $1.3389$ ($12000$).
+\item \emph{Theorem~\ref{thm:prefactor}.} With $b_m$ the exact coefficients for $m\le12\,000$ (and the tail approximated by $10.644\,m^{-3/2}$ times the phase-average of $A$), $\Phi(\{r\kappa\})$ reproduces $q_r:=r^{3/2}\rho^{-r}Z_r(1,0)$ for $r\in[6000,12000]$ with rms error $0.035$, of which $0.03$ is a constant offset (the $O(r^{-1/2})$ finite-size correction plus the tail approximation); after removing the offset the rms error is $0.0069$ and the maximum $0.015$, against an oscillation of peak-to-peak size $\approx0.4$ (Figure~\ref{fig:prefactor}).
+\end{enumerate}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrr}
+$r$ & 500 & 1000 & 2000 & 4000\\ \hline
+$q_r$ & 10.04 & 10.19 & 10.38 & 10.49
+\end{tabular}
+\caption{Window-averaged survival prefactor. Fit $q=C+D/r$ over $r\in[400,12000]$: $C=10.644$, $D=-279.5$, maximum residual $0.012$; the fit $C+D/\sqrt r$ is worse (maximum residual $0.095$). The fitted $C$ agrees with the exact mean $e^s/(\theta_*\sigma\sqrt{2\pi})\approx10.65$ of Corollary~\ref{cor:prefactor}. A free power law $r^{-\alpha}$ on windows gives $\alpha=1.4830$ ($r\in[500,3300]$), $1.4946$ ($[3500,6300]$), $1.4972$ ($[6500,11700]$).}\label{tab:n1}
+\end{table}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/prefactor.pdf}
+\caption{Left: $r^{3/2}\rho^{-r}Z_r(1,0)$ for $8000\le r<8200$ (rapid quasi-periodic oscillation). Right: the same quantity for $4000\le r\le9000$ against $\theta_r=\{r\kappa\}$ (points) and the explicit prefactor $\Phi$ of \eqref{eq:Phi} (line). The visible small steps of $\Phi$ at $\{m\kappa\}$ are the dense discontinuities of Corollary~\ref{cor:prefactor}.}\label{fig:prefactor}
+\end{figure}
+The oscillation is a function of $\theta_r$ alone: comparing $r$ and $r+665$ ($\{665\kappa\}=6.3\times10^{-5}$), the relative differences of $q_r$ are $2.4\times10^{-2}$ ($r=600$), $1.1\times10^{-2}$ (1000), $3.5\times10^{-3}$ (2000), $6.4\times10^{-4}$ (5000), $1.3\times10^{-4}$ (11000). A binned profile for $r\in[6000,12000)$ over ten bins of $\theta_r$ is
+\[
+\begin{aligned}
+&10.752,\ 10.721,\ 10.723,\ 10.668,\ 10.584,\\
+&10.541,\ 10.614,\ 10.567,\ 10.511,\ 10.441.
+\end{aligned}
+\]
+The binned jump at $\theta=0$, $10.758-10.364=0.394$, is $5\%$ below the exact $h/(\sigma\sqrt{2\pi})=0.4143$; this is within the finite-size offset above. The small up-step between the bins $[0.5,0.6)$ and $[0.6,0.7)$ is the jump of size $0.219$ at $\{\kappa\}=0.585$ predicted by the $m=1$ term of \eqref{eq:Phi}. The first version of this paper had a single sawtooth with only the $m=0$ jump; the data above are what the extra terms explain.
+
+\paragraph{Entrance law.} As in Theorem~\ref{thm:critical}(1), the early part of the history is independent of $\theta_r$: $\mu_R(a_1=a_2=1)=0.840155$ for horizons $R=3000,\dots,3012$ with spread $5.2\times10^{-7}$ ($a_1=1$ always, since $\Om_1=\{1\}$).
+
+\subsection{The conditioned walk against Bessel-3 (N2)}
+Using the exact kernel \eqref{eq:kernel} we computed exact moments of $y_j$ under $\mu_R$ by backward recursion started at the wall, with normalization at the wall and clipping of far states at $10^{250}$. Error control: changing the clip level to $10^{300}$ and the truncation of the $a$-sum from $80$ to $200$ changes no digit shown; the \emph{horizon} $R$ matters. Table~\ref{tab:n2} shows $j=400$ at $R=20\,000,40\,000,60\,000$, where the changes are consistent with an error $\propto1/R$, and the extrapolation $R\to\infty$ by that rule.
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lccc}
+ & $\E z$ & $\E z^2$ & $\sqrt j(\E a_{j+1}-\kappa)$\\ \hline
+$j=400$, $R=20\,000$ & 1.4952 & 2.6258 & $-0.7450$\\
+$j=400$, $R=40\,000$ & 1.5021 & 2.6499 & $-0.7557$\\
+$j=400$, $R=60\,000$ & 1.5044 & 2.6580 & $-0.7592$\\
+$j=400$, $R\to\infty$ (extrap.) & 1.509 & & $-0.766$\\ \hline
+$j=100$, $R=60\,000$ / extrap. & 1.4259 & 2.3789 & $-0.7568$ / $-0.758$\\
+$j=200$, $R=60\,000$ / extrap. & 1.4723 & 2.5419 & $-0.7609$ / $-0.764$\\
+Bessel-3 targets & 1.5958 & 3 & $-0.7683$
+\end{tabular}
+\caption{Conditioned moments with $z=y_j/(\sigma\sqrt j)$, $\sigma=0.6674$. Extrapolations assume an error proportional to $1/R$, supported by the three horizons at $j=400$ (successive differences $0.0107,0.0035$ against the predicted ratio $3:1$); they are not certified.}\label{tab:n2}
+\end{table}
+The extrapolated drift approaches the prediction \eqref{eq:driftpred} ($1.3\%$, $0.5\%$, $0.3\%$ below it at $j=100,200,400$), while $\E z$ and $\E z^2$ approach the Maxwell values slowly, consistent with an $O(1)$ shift of the wall by about $\E_yO\in(0.40,1.10)$.
+
+\subsection{Integer sieve to \texorpdfstring{$2^{34}$}{2 to the 34th} (N3)}
+For $\sg(n)=\min\{j:H_j(n)<0\}$ (first multiplicative failure of the $n$-orbit, i.e.\ $K_j\ge b_j$) we computed $\sg(n)$ for the first $M=2^{L}$ odd integers, $L=24,28,32,34$, with exact $128$-bit arithmetic, and compared the survivor density $\#\{n:\sg(n)>r\}/M$ with the exact $Z_r(1,0)$. Sanity checks: $r=1$ gives exactly $M/2$ and $r=2$ gives $3/8$. Table~\ref{tab:sieve} gives $R_r=(\#/M)/Z_r(1,0)$ at $M=2^{34}$ ($\ln M=23.57$).
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrrrrrrr}
+$r$ & $\le25$ & 40 & 60 & 80 & 100 & 120 & 150 & 180\\ \hline
+$R_r$ & 1.0000 & 1.0003 & 1.0008 & 0.9985 & 0.9995 & 1.0052 & 0.9981 & 1.0289
+\end{tabular}
+\caption{Ratio of the observed survivor density to $Z_r(1,0)$ at $M=2^{34}$. Beyond: $r=200$: $1.1926$ (count 1118); $250$: $1.1894$ (count 54); $300$: $5.45$ (count 12, against $2.2$ expected).}\label{tab:sieve}
+\end{table}
+\begin{figure}[ht]
+\centering
+\includegraphics[width=.7\textwidth]{figures/sieve_ratio.pdf}
+\caption{$R_r$ at $M=2^{34}$. The error bars are $1/\sqrt{\text{count}}$, a \emph{yardstick} for the size of fluctuations if the survivor integers were independent samples, not a confidence interval for a deterministic count. The dashed line is the proved window $r<0.91\ln M$ of the Haar transfer.}\label{fig:sieve}
+\end{figure}
+The ensemble predicts the integer survivor density to $0.1$--$0.5\%$ for $r\le150\approx6.4\ln M$, far beyond the proved window $r<0.91\ln M\approx21.4$ (where $3^r/M<1$). At $r=200$ the excess is about $5.9$ times the $1/\sqrt{\text{count}}$ yardstick, and at $r=300$ it is large; we have no explanation (clustering of integers inside preimage trees of survivor classes is a candidate, untested). The last $r$ with $|R_r-1|<5\%$ and counts $\ge1000$ satisfies $r^*/\ln M=4.5,6.5,8.0,7.9$ for $L=24,28,32,34$, limited by the count floor.
+
+The meaning of the agreement is precise. By the cylinder structure of \citep{paper1}, the integers $n\le M$ following a survivor word $w$ form one residue class modulo $2^{K(w)+1}$ with least positive representative $\beta_w$; once $2^{K(w)}>M$ each class contains at most one integer and the sieve count is $\sum_{w\in\Om_r}\mathbf 1\{\beta_w\le M\}$. The data say that these indicators behave in aggregate as if the $\beta_w$ were uniform on $[1,2^{K(w)}]$, at $0.1\%$ precision for $r$ up to $\approx150$.
+
+\subsection{Records of the stopping time (N4)}
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrr}
+range of odd $n$ & $\max\sg(n)/\ln n$ & attained at\\ \hline
+$n<2^{25}$ & 11.2263 & $n=27$ ($\sg=37$)\\
+$n<2^{32}$ & 13.1885 & $n=63\,728\,127$ ($\sg=237$)
+\end{tabular}
+\caption{Largest ratio over odd $n\ge3$.}\label{tab:records}
+\end{table}
+Largest stopping times: $\sg=85$ ($n=35655$), $141$ ($1126015$), $188$ ($26716671$), $249$ ($217740015$), $282$ ($2788008987$). The maximum of $\sg(n)/\ln n$ is therefore $\approx13.19$ for all odd $n<2^{32}$.

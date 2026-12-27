@@ -1,0 +1,8 @@
+\section{Notation and inputs from paper 1}\label{sec:notation}
+We write $g=\log3$, $h=\log2$, $\kappa=g/h\approx1.58496$. For a word $w=(a_1,\dots,a_r)$ with $a_i\ge1$ let $K_j=a_1+\dots+a_j$ and $H_j=jg-hK_j$. The survivor set is $\Om_r=\{w:H_j\ge0,\ 1\le j\le r\}$; since $\kappa$ is irrational, $H_j\neq0$ for $j\ge1$. The Haar weight of the cylinder of $w$ is $2^{-K(w)}$ and
+\[
+Z_r(\beta,t)=\sum_{w\in\Om_r}e^{-\beta hK(w)+t\log D_w},\qquad Z_r(1,0)=\sum_{w\in\Om_r}2^{-K(w)}.
+\]
+The affine block of $w$ is $x\mapsto(A_wx+C_w)/B_w$ with $A_w=3^r$, $B_w=2^{K}$, $C_w=\sum_{i=1}^r3^{r-i}2^{K_{i-1}}$. We write $G_w=|A_w-B_w|$, $d_w=\gcd(G_w,C_w)$, $D_w=G_w/d_w$. The entropy function is $s(k)=k\log k-(k-1)\log(k-1)$ and $F(1)=s(\kappa)-g\approx-0.054979$ is the pressure at $(\beta,t)=(1,0)$ \citep{paper1}.
+
+We use from \citep{paper1}: (i) the finite-interval Haar transfer with relative error $3^r/M$ and the exact first-failure guard $U_r^*=\max_{j\le r}j3^{j-1}/(2^{b_j}-3^j)$, $b_j=\min\{b:2^b>3^j\}$ (Theorem~13.1; Lean modules G158--G159); (ii) the displacement identity $d_w=\gcd(G_w,y-n)$ for an integer block $n\mapsto y$ (Section~11); (iii) the logarithmic-form gap lemma $|rg-hK|\ge c(r+1)^{-C}$, from Matveev's bound \citep{matveev} (Lemma~5.1); (iv) the necessary condition $\limsup_rr^{-1}(hK_r-\log D_r)\le0$ for divergent orbits (Theorem~11.2). We re-derive what we need of (ii) and (iv).

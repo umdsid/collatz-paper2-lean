@@ -1,0 +1,12 @@
+{
+  "CollatzCritical/Displacement.lean": "8c9ffba93bb40685a2de069e66535c3e5af7466e3861c74a3f2ffa501a941f9a",
+  "CollatzCritical/Divisor.lean": "d45d696fc5a15bb2c4956b571da2564a27ba2b4ba43539b5189d8f4beddd6754",
+  "CollatzCritical/GapIdentity.lean": "c2b16acecf21228b400ba44adbfe7c1e13f432763565cb9e3566bdaab8c78eea",
+  "CollatzCritical/Reduction.lean": "79f01bd3bc002ee94ae56e31d08bea8daa2aa97a41f89ae3215a1f289aa06e8d",
+  "CollatzCritical/Selection.lean": "3f7fce8f19ed4554daedcac07352d3bd3aed86da055fd38ac3f37ddd6bcecbbc",
+  "CollatzCritical/Survivors.lean": "027453630bc874382ff135e3367871e4b3ca0b401d82d51e1fa0d2e5b5cccb20",
+  "CollatzCritical/Tilt.lean": "14571d6a5c9efa299f2f1de06cbd3e4585d30638f57d5259acf6e82c4943bfd9",
+  "CollatzCritical.lean": "22d784fd65890120f9277c08e70f573e5e4ea7082bdb61337ae8b05c038caca6",
+  "CollatzCriticalTests.lean": "1ca5a68c633adf1e1e359d591155d1c4d2abbc59541ad4cc402697f060a6af9e",
+  "Audit.lean": "85f5b8e9f06d2182a1481e2eb058982386d4bddfdfe4fc2dacae1eaf8d9b1f1d"
+}

@@ -1,0 +1,81 @@
+\section{The critical state}\label{sec:critical}
+\noindent\textbf{What ``critical state'' means here.} Under $\Ps$ the walk $Y_n=y+S_n$ is centered with variance $\sigma^2$ and has exponential moments. The survivor ensemble is this walk \emph{conditioned} on not having gone below $0$ up to a horizon $r$. As $r\to\infty$ one expects the conditioned law of any fixed initial segment to converge to a limiting law, the law of the walk ``conditioned to stay nonnegative forever''; this is a singular conditioning (the event has probability $\to0$), and the standard way to define it is as a Doob $h$-transform by the \emph{positive harmonic function of the killed walk}. Under the limit law the walk is repelled from the wall and, on the diffusive scale, behaves like a three-dimensional Bessel process (the radial part of 3-d Brownian motion; a Bessel process of dimension $3$ started at $0$ leaves $0$ immediately and never returns, which is the continuum picture of a walk repelled by its wall). This limit law is what we call the \emph{critical state}: it is scale-free (no length scale other than $\sqrt n$ appears), it is the fixed point of the diffusive flow, and it is the object in which paper 1's fluid phase becomes a dynamical statement. For a general step distribution the harmonic function is an abstract renewal function; for the geometric Collatz steps it is explicit (Proposition~\ref{prop:V}), thanks to the memorylessness of the geometric law.
+
+\subsection{The harmonic function in closed form}
+\begin{proposition}[Overshoot and the harmonic function]\label{prop:V}
+Let $\tau=\tau_y$ and $O=-Y_\tau$ be the overshoot below $0$ at the exit time, for the walk started at $y\ge0$ under $\Ps$. Then $\tau<\infty$ a.s.\ and:
+\begin{enumerate}
+\item $h(\kappa-1)<\E_yO\le h\kappa$, and for $0<\lambda<\lambda_0=h^{-1}\log\frac\kappa{\kappa-1}$ the exponential moment is bounded \emph{uniformly in $y$}:
+\[
+\E_ye^{\lambda O}\le M_O(\lambda):=\frac{\kappa^{-1}e^{\lambda h}}{1-(1-\kappa^{-1})e^{\lambda h}} .
+\]
+\item $V(y):=y+\E_yO$ is positive and harmonic for the killed walk,
+\begin{equation}\label{eq:Vharm}
+V(y)=\Es\big[V(y+X);\ y+X\ge0\big]\quad(y\ge0),\qquad y<V(y)\le y+h\kappa .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+\emph{Why $\tau<\infty$.} A centered nondegenerate random walk oscillates: $\liminf Y_n=-\infty$ a.s. So the walk goes below $0$ in finite time.
+
+\emph{(1) The overshoot is a shifted geometric variable.} Suppose the walk exits at time $n$ from the position $y'=Y_{n-1}\ge0$. The exit condition is $y'+g-ha_n<0$, i.e.\ $a_n>u:=(y'+g)/h$. Note $u>0$. The tilted law of $a_n$ is geometric with success probability $p=\kappa^{-1}$: $\Ps(a>m)=(1-p)^m$ for integers $m\ge0$. \emph{Memorylessness:} conditionally on $a_n>u$, i.e.\ on $a_n\ge\lfloor u\rfloor+1$, the variable $a_n-\lfloor u\rfloor-1$ is again geometric with the same $p$, starting at $0$: $a_n=\lfloor u\rfloor+1+G$ with $\Ps(G=j)=p(1-p)^j$, $j\ge0$, independently of the past. The overshoot is
+\[
+O=-(y'+g-ha_n)=ha_n-hu=h\big(\lfloor u\rfloor+1-u\big)+hG,
+\]
+a number in $(0,h]$ plus $hG$. Since $\E G=(1-p)/p=\kappa-1$, we get $h(\kappa-1)<\E[O\mid y']\le h(\kappa-1)+h$. For the exponential moment, $\E e^{\lambda hG}=p/(1-(1-p)e^{\lambda h})$ when $(1-p)e^{\lambda h}<1$, i.e.\ $\lambda<\lambda_0$, and $e^{\lambda(\text{first part})}\le e^{\lambda h}$. These bounds do not depend on $y'$, hence not on $y$.
+
+\emph{(2) Harmonicity: first-step analysis.} Decompose $\E_yO$ according to the first step. If $Y_1<0$ the walk exits at time $1$ with overshoot $-Y_1$. If $Y_1\ge0$ the future overshoot has expectation $\E_{Y_1}O=V(Y_1)-Y_1$, by the Markov property and the definition of $V$. So
+\[
+\begin{aligned}\E_yO&=\Es[-Y_1;Y_1<0]+\Es\big[V(Y_1)-Y_1;\,Y_1\ge0\big]\\&=-\Es[Y_1]+\Es[V(Y_1);Y_1\ge0]=-y+\Es[V(Y_1);Y_1\ge0],\end{aligned}
+\]
+where we used $\Es Y_1=y+\Es X=y$ (all terms are finite by (1)). Rearranging, $V(y)=y+\E_yO=\Es[V(Y_1);Y_1\ge0]$. The bounds $y<V(y)\le y+h\kappa$ restate (1).
+\end{proof}
+
+\paragraph{Where does $V=y+\E_yO$ come from?} It is the standard martingale correction, and it is worth seeing why. The centered walk $Y_n$ is a martingale, so $\Es_y[Y_{n\wedge\tau}]=y$. Split according to whether the walk has exited by time $n$: $y=\Es_y[Y_\tau;\tau\le n]+\Es_y[Y_n;\tau>n]=-\Es_y[O;\tau\le n]+\Es_y[Y_n;\tau>n]$. Letting $n\to\infty$ gives $\lim_n\Es_y[Y_n;\tau>n]=y+\E_yO=V(y)$. In words: the martingale ``loses'' $\E_yO$ of its mean by dipping below the wall, and the mass that has survived must make up for it; $V(y)$ is the expected height of a surviving walk, which is the natural measure of how much the starting point $y$ is worth. By uniqueness of positive harmonic functions of centered killed walks with finite variance (up to a constant) \citep{bertoindoney,doney}, $V$ is the classical renewal function, normalized by $V(y)/y\to1$. The point here is only that for geometric steps it has a closed form with $\E_yO$ bounded.
+
+\subsection{Exact prefix marginals and the ratio-limit hypothesis}
+Define $\mathsf h_n(y)=\Es_y\big[e^{-\theta_*Y_n};\tau>n\big]$, so that, by \eqref{eq:tiltid}, $U_n(y)=\rho^ne^{\theta_*y}\mathsf h_n(y)$. Theorem~\ref{thm:markov} gives an \emph{exact} formula for the prefix marginals of $\mu_r$. Indeed for a surviving prefix $2^{-K_j}=\rho^je^{-\theta_*y_j}\,\Ps(w_j)$ (the likelihood-ratio identity of Proposition~\ref{prop:tilt}(3) at time $j$, with $S_j=y_j$), so inserting into \eqref{eq:prefixmarginal} and cancelling $\rho^j,\rho^{r-j},e^{\theta_*y_j}$:
+\begin{equation}\label{eq:exactprefix}
+\mu_r(w_j)=\Ps(w_j;\ \tau_0>j)\ \frac{\mathsf h_{r-j}(y_j)}{\mathsf h_r(0)} .
+\end{equation}
+This is exact for every finite $r$ and $j$. The infinite-volume question is therefore the question of the limit, as $r\to\infty$, of the ratio $\mathsf h_{r-j}(y_j)/\mathsf h_r(0)$. In numerator and denominator the terminal height lives on the \emph{same} lattice $h(\theta_r+\Z)$ (because $H_r-H_j-(r-j)g=-h(K_r-K_j)\in h\Z$), which is why one may hope that the quasi-periodic oscillation of Theorem~\ref{thm:prefactor}, which comes from $\theta_r$, cancels in the ratio.
+\begin{hypothesis}[Ratio limit, RL]\label{hyp:RL}
+For every finite surviving prefix $w_j$ with $y_j=H_j(w_j)$,
+\[
+\frac{\mathsf h_{r-j}(y_j)}{\mathsf h_r(0)}\longrightarrow\frac{V(y_j)}{V(0)}\qquad(r\to\infty,\ \text{along all }r).
+\]
+\end{hypothesis}
+\noindent\emph{What RL says and why it is plausible.} $\mathsf h_n(y)$ is the (weighted) probability that a walk started at $y$ survives $n$ steps. The survival probability of a centered walk from height $y$ is, to leading order, proportional to the \emph{value of the starting point}, $V(y)$, times a factor depending on $n$ and the terminal condition but not on $y$; this is the content of the classical asymptotics $\Ps_y(\tau>n)\sim c\,V(y)/\sqrt n$. RL asserts the same factorization for the terminal-weighted survival, including the lattice offset. It would follow from the lattice local limit theorem for killed walks in the form $r^{3/2}\Ps(\tau_y>r,\,Y_r=z)\to c_*V(y)\widehat V(z)$, uniform for $y,z$ in compacts and $z-y-rg\in h\Z$ \citep{caravenna,vatutinwachtel}, together with a uniform bound $\le C(1+y)(1+z)r^{-3/2}$ to control the tail in the terminal sum (the sum over $m$ in \eqref{eq:terminal} converges geometrically): in the ratio, $\sum_me^{-\theta_*h(\theta_r+m)}\widehat V(h(\theta_r+m))$ cancels, and what remains is $V(y_j)/V(0)$. We have \emph{not} checked the normalizations of the quoted local limit theorems against our lattice setting, so we call RL a hypothesis rather than a theorem. RL is the only unproved input in this section.
+
+\begin{theorem}[Critical state, conditional on RL]\label{thm:critical}
+Assume Hypothesis~\ref{hyp:RL}.
+\begin{enumerate}
+\item For every fixed surviving prefix $w_j$, $\mu_r(w_j)\to\nu(w_j):=\Ps(w_j;\tau_0>j)\,V(y_j)/V(0)$ as $r\to\infty$ along \emph{all} $r$ (not only along subsequences with fixed $\theta_r$).
+\item These limits are consistent and define a probability measure $\nu$ on infinite valuation sequences: the Doob $h$-transform of the centered tilted walk by $V$, with kernel $\nu(a_{j+1}=a\mid w_j)=\Ps(a)\,\mathbf 1\{y_j+g-ha\ge0\}\,V(y_j+g-ha)/V(y_j)$.
+\item Under $\nu$, $\big(H_{\lfloor nt\rfloor}/(\sigma\sqrt n)\big)_{t\ge0}$ converges in law to a Bessel process of dimension $3$ started at $0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) is \eqref{eq:exactprefix} together with RL. (2) The kernel is a probability kernel because $V$ is harmonic: $\sum_a\Ps(a)\mathbf 1\{y+g-ha\ge0\}V(y+g-ha)=\Es[V(y+X);y+X\ge0]=V(y)$ by \eqref{eq:Vharm}. Consequently $\sum_a\nu(w_ja)=\nu(w_j)$ and $\nu(\emptyset)=1$, so the $\nu(w_j)$ are the finite-dimensional marginals of a probability measure on infinite sequences (Kolmogorov). (3) By (2) and the uniqueness of $V$, $\nu$ is the walk conditioned to stay nonnegative in the sense of Bertoin--Doney \citep{bertoindoney}, and the invariance principle for such walks \citep{iglehart,bolthausen,caravennachaumont} gives the Bessel-$3$ limit.
+\end{proof}
+\noindent The point of (1) is that the terminal oscillation of Theorem~\ref{thm:prefactor} cancels exactly in conditional probabilities. The state $\nu$ does not depend on the arithmetic of $\kappa$; the arithmetic of $\kappa$ appears only in the prefactor $\Phi(\theta_r)$. This is how the critical state of paper 1's fluid phase should be read: Haar-typical histories conditioned to survive look, in the bulk, like a centered walk conditioned to stay positive, with pressure $F(1)$ per step as the price of the wall.
+
+\begin{remark}[Predicted drift, with the derivation]\label{rem:drift}
+Under $\nu$, for large $y$ the indicator $\mathbf 1\{y+X\ge0\}$ is $1$ up to an exponentially small error, and $V(y+X)=y+X+\E_{y+X}O$. If $\E_{y}O\to c$ as $y\to\infty$ (we expect this, since the exit phase equidistributes, but have not proved it), then
+\[
+\begin{aligned}\E_\nu[X_{j+1}\mid y_j=y]&=\frac{\Es[X\,V(y+X);\,y+X\ge0]}{V(y)}\approx\frac{\Es[X(y+c+X)]}{y+c}\\&=\frac{(y+c)\Es X+\Es X^2}{y+c}=\frac{\sigma^2}{y+c}\approx\frac{\sigma^2}y .\end{aligned}
+\]
+Since $a=(g-X)/h$ and $\Es a=\kappa$, this gives $\E_\nu[a_{j+1}-\kappa\mid y_j=y]\approx-\sigma^2/(hy)$: the walk is pushed up from the wall by an inverse-height drift, the signature of a Bessel process of dimension $3$ ($\dd R=\dd B+R^{-1}\dd t$). With the Bessel-$3$ law, $y_j\approx\sigma\sqrt j\,R_1$ with $R_1$ the norm of a standard $3$-d Gaussian, and $\E[1/R_1]=\sqrt{2/\pi}$, whence
+\begin{equation}\label{eq:driftpred}
+\sqrt j\,\big(\E_\nu a_{j+1}-\kappa\big)\longrightarrow-\frac{\sigma}{h}\sqrt{\frac2\pi}\approx-0.7683,
+\end{equation}
+if the first moment of $1/y_j$ converges to its Bessel value (uniform integrability near the wall, not proved). The same computation gives $\E_\nu H_j/(\sigma\sqrt j)\to2\sqrt{2/\pi}=1.5958$. We compare \eqref{eq:driftpred} with exact numerics in Section~\ref{sec:numerics}.
+\end{remark}
+
+\begin{remark}[Composition and the logarithmic free-energy defect]\label{rem:composition}
+Since $U_s(y)\ge U_s(0)$ for $y\ge0$ (a higher start survives at least as long), \eqref{eq:composition} with $y=0$ gives $Z_{r+s}(1,0)=\E[\mathbf 1\{\tau_0>r\}U_s(H_r)]\ge Z_rZ_s$: the survivor partition function is supermultiplicative, and the multiplicative defect is exactly $Z_{r+s}/(Z_rZ_s)=\E_{\mu_r}[U_s(H_r)]/U_s(0)$. By Theorem~\ref{thm:prefactor}, $Z_r\approx\rho^rr^{-3/2}\Phi(\theta_r)$, so the extensive parts $\rho^{r+s}$ cancel and
+\[
+\log\frac{Z_{r+s}}{Z_rZ_s}=\frac32\log\frac{rs}{r+s}+\log\frac{\Phi(\theta_{r+s})}{\Phi(\theta_r)\Phi(\theta_s)}+o(1)\qquad(r,s\to\infty).
+\]
+This is the analogue, at the critical state, of the hard-compatibility corrections of the work identities of paper 1 (Section~9): the cost of joining two survivor blocks is not extensive but \emph{logarithmic} with universal coefficient $3/2$ (the boundary exponent of the wall), plus a bounded oscillating phase term. The coefficient $3/2$ is the one place in the formalism where a ``scaling dimension'' appears.
+\end{remark}

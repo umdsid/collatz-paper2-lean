@@ -1,0 +1,51 @@
+\section{Introduction}\label{sec:intro}
+\subsection{Where the first paper stopped}
+In the first paper \citep{paper1} we built a thermodynamic formalism for finite Collatz histories. The central object is the \emph{multiplicative-survivor ensemble}: valuation words $w=(a_1,\dots,a_r)$ with $a_i\ge1$ whose partial coefficients satisfy $3^j\ge2^{K_j}$ for $j\le r$, weighted by $2^{-K(w)}$ (the Haar measure of the corresponding $2$-adic cylinder) and, optionally, by a power of the reduced denominator of the affine fixed point of the block. The main results of \citep{paper1} are the uniform divisor-sector envelope and the resulting two-branch pressure (Theorems~5.3 and~5.6 there), the transfer of weighted statistics to intervals of positive integers with relative error $3^r/M$ (Theorem~13.1), the exact reduced-denominator escape inequality (Theorem~11.1) and the cancellation transport and modular return theorems (Theorems~12.1--12.2).
+
+What \citep{paper1} does not do is describe the \emph{state}: it computes the pressure $F(1)=s(\kappa)-\log3\approx-0.055$ and identifies the fluid optimizer $k_*(1)=\kappa=\log3/\log2$, but it does not say how a typical survivor history looks at scale $\sqrt r$, how the survival probability itself behaves beyond its exponential rate, or how the arithmetic of the denominators perturbs the thermodynamic picture. The present paper takes up those questions for the simplest member of the family, $(\beta,t)=(1,0)$, where the ensemble is exactly a random walk with a hard wall. The hope that motivated it is the one stated in \citep{paper1}: that a statistical-mechanical description of the survivor histories, together with an exact accounting of what arithmetic does to it, could say something about whether a \emph{single} integer orbit can diverge. We report where that hope stands: the description is essentially complete (partly conditionally), the arithmetic accounting is exact, and the divergence question is left exactly where it started.
+
+\subsection{Prior work, and what is and is not new}
+The probabilistic model underlying everything below is classical. Terras \citep{terras} and Everett \citep{everett} showed that the coefficient stopping time of the $3x+1$ map has a limiting distribution given by the exit time of a walk whose steps are $\log3-a\log2$ with $a$ geometric; Lagarias and Weiss \citep{lagariasweiss} and Kontorovich and Lagarias \citep{kontorovich} developed random-walk and branching models of this type, including large-deviation estimates for stopping times; Applegate and Lagarias \citep{applegate03,applegatetrees} studied the statistics of stopping times and preimage trees; and Tao \citep{tao} proved that almost all orbits attain almost bounded values. \textbf{We do not claim the walk representation.} What we do, and what we have not found in that literature (which is large; we have not searched it exhaustively), is the following:
+\begin{itemize}
+\item an exact finite-horizon flow and Markov structure for the \emph{conditioned history law}, and the exact identity linking it to the paper-1 pressure (Sections~\ref{sec:flow}--\ref{sec:tilt});
+\item the exact sharp asymptotics of $Z_r(1,0)$, including its \emph{oscillating} prefactor with a dense set of discontinuities, from the Sparre Andersen identity (Section~\ref{sec:SA});
+\item the denominator potential of \citep{paper1} written at the critical state, with the common divisor $d_w$ isolated as the only arithmetic perturbation, and a modular selection rule for it (Sections~\ref{sec:denominator}--\ref{sec:stability});
+\item numerical tests of all of the above, including a sieve to $2^{34}$ (Section~\ref{sec:numerics}).
+\end{itemize}
+
+\subsection{Scope and results}\label{subsec:results}
+\textbf{This paper does not prove the Collatz conjecture, and nothing below should be read as a step toward a proof unless the missing derandomization is supplied.} Each result carries a status: \textbf{[P]} proved here from stated definitions and classical theorems; \textbf{[C]} proved here conditionally on a stated hypothesis (Hypothesis~\ref{hyp:RL}); \textbf{[N]} numerical observation; \textbf{[O]} open. These labels are for the reader's orientation during development and would be removed in a publication draft.
+\begin{itemize}
+\item \textbf{[P]} Theorem~\ref{thm:markov}: the conditioned law $\mu_{r,1,0}$ is an exact time-inhomogeneous Markov chain with kernel \eqref{eq:kernel}; the survival function obeys the exact flow \eqref{eq:flow}.
+\item \textbf{[P]} Proposition~\ref{prop:tilt}: the zero-drift tilt is $\theta_*=\log_2(\kappa/(\kappa-1))-1$, the tilted valuations are geometric with mean $\kappa$, the normalizer is $\rho=e^{F(1)}$, and $Z_r(1,0)\le\rho^r$ for every $r$.
+\item \textbf{[P]} Theorem~\ref{thm:prefactor}: $r^{3/2}\rho^{-r}Z_r(1,0)-\Phi(\{r\kappa\})\to0$ with an explicit $\Phi$ built from the Sparre Andersen coefficients; $\Phi$ is a superposition of rotated sawtooth functions with a dense set of discontinuities.
+\item \textbf{[P]} Proposition~\ref{prop:V}: the positive harmonic function of the killed tilted walk is explicitly $V(y)=y+\E_yO$ with $h(\kappa-1)<\E_yO\le h\kappa$ (memorylessness of the geometric law).
+\item \textbf{[C]} Theorem~\ref{thm:critical}: under the ratio-limit Hypothesis~\ref{hyp:RL}, the finite-dimensional marginals of $\mu_{r,1,0}$ converge along \emph{all} $r$ to the Doob transform $\nu$ of the centered tilted walk, which has Bessel-$3$ scaling.
+\item \textbf{[N]} Section~\ref{sec:numerics}: the sieve to $2^{34}$ agrees with $Z_r(1,0)$ to $\le0.1\%$ for $r\le150\approx6.4\ln M$, and the exact conditioned drift matches the Bessel-$3$ prediction.
+\item \textbf{[P]} Theorem~\ref{thm:B2}: an exact formula for $hK_r-\log D_r$ and a sharpened escape inequality; Corollary~\ref{cor:marginal}: for an orbit that never leaves the survivor set, $\limsup_rE_r/r\le0$ with an explicit remainder.
+\item \textbf{[P]} Proposition~\ref{prop:translation}: under $\nu$ the translation term of the affine blocks is irrelevant. Proposition~\ref{prop:selection}: an exact modular selection rule for $d_w$. \textbf{[O]} Conjecture~\ref{conj:C2}: tightness of $\log d_w$; \textbf{[N]} exact modular dynamic programs support it.
+\item \textbf{[P]} Proposition~\ref{prop:reduction}: a logarithmic bound on the coefficient stopping time plus finite verification implies Collatz; Proposition~\ref{prop:BC}: the model analogue holds by Borel--Cantelli. \textbf{[O]} The step from the model to the integers is the derandomization gap (Section~\ref{sec:integers}).
+\end{itemize}
+
+\subsection{Dictionary between the two papers}
+Table~\ref{tab:dict} indicates where each object of \citep{paper1} reappears. It is meant as a reading guide: the second column is not a restatement of paper 1 but the point at which that result is used or reinterpreted here.
+\begin{table}[ht]
+\centering\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{p{.43\textwidth}p{.47\textwidth}}
+\textbf{Paper 1} & \textbf{Here}\\ \hline
+Haar weight $2^{-K(w)}$, survivor ensemble $\Om_r$, $Z_r(1,0)$ (Sec.~3) & law of a geometric-step walk killed below $0$; $Z_r(1,0)=U_r(0)$ (Prop.~\ref{prop:dict})\\
+Fluid optimizer $k_*(1)=\kappa$ and pressure $F(1)=s(\kappa)-g$ (Thm.~5.6) & mean of the zero-drift tilted law and $\log\rho$ (Prop.~\ref{prop:tilt})\\
+Finite-interval Haar transfer, guard $U_r^*$ (Thm.~13.1) & proved window $r<0.91\ln M$; reduction to $\sg(n)\le A\ln n$ (Sec.~\ref{sec:integers})\\
+Block RG and effective potentials (Secs.~7--8) & the exact flow \eqref{eq:flow}: renormalization in the time variable with the wall carried exactly\\
+Hard compatibility work $Z_{r+s}/(Z_rZ_s)$ (Sec.~9) & logarithmic free-energy defect $\tfrac32\log\frac{rs}{r+s}$ (Remark~\ref{rem:composition})\\
+Signed escape, divergence condition (Thms.~11.1--11.2) & exact $E_w=-H_r-\log(1-e^{-H_r})+\log d_w$ and its marginality (Sec.~\ref{sec:denominator})\\
+Cancellation transport, modular returns (Thms.~12.1--12.2) & divisor identity as a return problem on $\mathrm{Aff}(\Z/m)$; selection rule (Sec.~\ref{sec:stability})\\
+Divisor-sector envelope (Thm.~5.3), restricted pressure (Thm.~5.8) & expected input for the large-deviation part of Conjecture~\ref{conj:C2}\\
+No stationary law on native integers (Sec.~13.2) & why ``almost every'' is vacuous for orbit statements (Sec.~\ref{sec:discussion})
+\end{tabular}
+\caption{Where the objects of \citep{paper1} reappear.}\label{tab:dict}
+\end{table}
+
+\subsection{How to read this paper}
+Each section opens with a short paragraph saying what is to be shown and why, and every proof opens with a one-sentence \emph{idea} before the steps. Where a quantity appears that is ``pulled out of a hat'' (the tilt $\theta_*$, the harmonic function $V$, the von Mangoldt trick, the Sparre Andersen identity, the cyclic structure of the exponent), the text says where it comes from and what it means before it is used. Classical theorems that are quoted rather than reproved are marked as such: the Sparre Andersen identity (Theorem~\ref{thm:SAclassical}), Gnedenko's local limit theorem (inside Lemma~\ref{lem:cr}), the invariance principle for conditioned walks (Theorem~\ref{thm:critical}(3)) and Matveev's bound on linear forms in logarithms (inside Corollary~\ref{cor:marginal}). The paper is accompanied by a code and Lean 4 repository, \texttt{collatz-paper2-lean}, whose layout mirrors that of paper 1; Appendices~\ref{app:code} and~\ref{app:lean} describe what is computed and what is formalized, and the file \texttt{THEOREM\_CORRESPONDENCE.md} of the repository maps each numbered statement to code and to Lean declarations.

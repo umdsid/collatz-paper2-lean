@@ -1,0 +1,91 @@
+\section{The exact flow}\label{sec:flow}
+\noindent\textbf{What this section does.} Paper 1 studies sums of $2^{-K(w)}$ over valuation words that pass a multiplicative test at every prefix. Here we say, once and for all, what that sum \emph{is}: the probability that a one-dimensional random walk with a particular step law has not yet gone below zero. Nothing deep is needed for this identification (it is Terras's observation \citep{terras}), and we do not claim it. What is used in the rest of the paper is the way the identification organizes the computation: a single exact one-step recursion (Proposition~\ref{prop:flow}) from which both the finite-size values of $Z_r(1,0)$ and the Markov structure of the conditioned ensemble (Theorem~\ref{thm:markov}) follow by short, fully explicit arguments.
+
+\subsection{The walk dictionary}
+\begin{proposition}[Walk dictionary]\label{prop:dict}
+Let $a_1,a_2,\dots$ be i.i.d.\ positive integers with $\Prob(a=k)=2^{-k}$, $k\ge1$. Put $X_i=g-ha_i$, $S_n=X_1+\dots+X_n$ and, for $y\in\R$, $\tau_y=\inf\{n\ge1:\ y+S_n<0\}$ (the first time the walk started at $y$ is negative). Then on every word $H_j=S_j$, and
+\[
+Z_r(1,0)=U_r(0),\qquad\text{where}\quad U_n(y):=\Prob(\tau_y>n).
+\]
+\end{proposition}
+\begin{proof}
+\emph{Step 1: the law of a word.} The numbers $2^{-k}$, $k\ge1$, sum to $1$ (geometric series), so they define a probability on $\{1,2,\dots\}$. For independent copies, the probability of the particular word $w=(a_1,\dots,a_r)$ is the product $\prod_i2^{-a_i}=2^{-K(w)}$. In other words, the weight $2^{-K(w)}$ that paper 1 calls the Haar weight of the $2$-adic cylinder of $w$ is exactly the probability that the first $r$ draws equal $w$.
+
+\emph{Step 2: heights.} By definition $H_j=jg-hK_j=\sum_{i\le j}(g-ha_i)=S_j$.
+
+\emph{Step 3: the survivor event.} A word lies in $\Om_r$ iff $H_j\ge0$ for $1\le j\le r$, i.e.\ iff $S_j\ge0$ for all $j\le r$, i.e.\ iff $\tau_0>r$. Summing the probabilities of Step~1 over $w\in\Om_r$ gives $\Prob(\tau_0>r)=\sum_{w\in\Om_r}2^{-K(w)}=Z_r(1,0)$.
+\end{proof}
+This is the Terras--Everett model \citep{terras,everett}: $U_r(0)$ is the natural density of odd integers whose coefficient stopping time exceeds $r$ (that is what the finite-interval transfer theorem of \citep{paper1} quantifies). We record one feature of the step distribution that will matter repeatedly.
+
+\begin{lemma}[Lattice structure]\label{lem:lattice}
+$X$ takes values in the set $g-h\N$, which lies in a lattice of span $h$. Consequently
+\begin{equation}\label{eq:lattice}
+S_r\in rg+h\Z=h(\theta_r+\Z),\qquad\theta_r:=\{r\kappa\}\in(0,1)\quad(r\ge1).
+\end{equation}
+In particular $S_r\neq0$ for $r\ge1$, so $\{S_r\ge0\}=\{S_r>0\}$.
+\end{lemma}
+\begin{proof}
+$S_r=rg-hK_r$ with $K_r\in\Z$, and $rg=h\cdot r\kappa=h(\lfloor r\kappa\rfloor+\theta_r)$, so $S_r=h(\theta_r+\lfloor r\kappa\rfloor-K_r)\in h(\theta_r+\Z)$. Because $\kappa=\log3/\log2$ is irrational ($2^p=3^q$ has no integer solutions with $q\ge1$), $\theta_r\notin\{0\}$ for $r\ge1$, hence $S_r\ne0$.
+\end{proof}
+The irrationality of $\kappa$ enters the formalism only here: it fixes the offset $\theta_r$ of the lattice on which the terminal height lives, and (Section~\ref{sec:SA}) it is the origin of an oscillating prefactor in the asymptotics of $Z_r$.
+
+\subsection{Flow, composition, Markov structure}
+\begin{proposition}[Exact flow and composition]\label{prop:flow}
+$U_0\equiv1$ on $[0,\infty)$ and, for $y\ge0$ and $n\ge0$,
+\begin{equation}\label{eq:flow}
+U_{n+1}(y)=\sum_{a\ge1}2^{-a}\,\mathbf 1\{y+g-ha\ge0\}\,U_n(y+g-ha).
+\end{equation}
+More generally, for $n,m\ge0$,
+\begin{equation}\label{eq:composition}
+U_{n+m}(y)=\E\big[\mathbf 1\{\tau_y>n\}\,U_m(y+S_n)\big].
+\end{equation}
+\end{proposition}
+\begin{proof}
+For \eqref{eq:flow}, condition on the first draw $a_1=a$. The walk is at height $y_1=y+g-ha$. If $y_1<0$ the walk has already died and the contribution is $0$. If $y_1\ge0$, the walk survives $n+1$ steps iff the \emph{remaining} walk, which started at $y_1$ and is driven by $a_2,a_3,\dots$, survives $n$ more steps. The remaining draws are independent of $a_1$ and have the same law, so this has probability $U_n(y_1)$. Summing over $a$ with weights $2^{-a}$ gives \eqref{eq:flow}. For \eqref{eq:composition}, condition on $(a_1,\dots,a_n)$ in exactly the same way: survival up to time $n+m$ means survival up to time $n$ (event $\{\tau_y>n\}$, which is determined by $a_1,\dots,a_n$) and then survival of the walk restarted at $y+S_n$ for $m$ further steps, which has probability $U_m(y+S_n)$.
+\end{proof}
+\noindent\emph{Reading \eqref{eq:flow}.} It is a ``renormalization group'' in the most literal sense: the horizon $n$ plays the role of an RG time, one step of the flow removes the first valuation, and the wall at $0$ is carried exactly (it appears as the indicator). The set of states, $y\ge0$, is never enlarged, so there are no generated couplings: the flow is closed on the single function $U_n$. This is what makes the next section possible.
+
+\begin{remark}[Relation to Polchinski's equation]\label{rem:polchinski}
+Put $V_n=-\log U_n$ on $[0,\infty)$ and $V_n=+\infty$ on $(-\infty,0)$. Then \eqref{eq:flow} reads
+\begin{equation}\label{eq:hopfcole}
+V_{n+1}(y)=-\log\E\big[e^{-V_n(y+X)}\big].
+\end{equation}
+In words: apply the transition operator of the walk to $e^{-V_n}$ and take $-\log$. This ``exponentiate, average, take the logarithm'' structure is what Polchinski's exact renormalization group equation \citep{polchinski,wegner} does to an effective action: $e^{-V}$ is the weight of the low modes after the high modes have been integrated out, and the heat-kernel convolution is the integration. To see the correspondence concretely, pass to a diffusive scaling limit with the drift removed. Then $e^{-V}=U$ solves $\partial_tU=\tfrac12\partial_y^2U$ with the Dirichlet condition $U(0)=0$, and a direct computation, $U''=(V'^2-V'')e^{-V}$, shows that $V$ solves
+\[
+\partial_tV=\tfrac12\big(V''-V'^2\big),
+\]
+the Hopf--Cole transform of the heat equation. This is the zero-dimensional (single-mode, quantum-mechanical) form of Polchinski's equation. The wall is the boundary condition $V=+\infty$, and the stationary profile of the equation is $V^*=-\log y$, i.e.\ $U\propto y$, which is the harmonic function of the wall (Section~\ref{sec:critical}). We use all this only as a guide to which questions to ask (fixed points, relevant and irrelevant perturbations). We make \emph{no claim} about the field-theoretic Polchinski flow with its momentum-shell cutoff; what is proved in this paper concerns the lattice recursion \eqref{eq:hopfcole} only.
+\end{remark}
+
+\begin{theorem}[Markov structure of the conditioned law]\label{thm:markov}
+Let $\mu_r=\mu_{r,1,0}$ be the probability measure on $\Om_r$ with weights $2^{-K(w)}/Z_r(1,0)$ and let $y_j=H_j(w)$. Then under $\mu_r$ the sequence $(a_1,\dots,a_r)$ is a Markov chain, in general time-inhomogeneous: for $0\le j<r$ and every surviving prefix $w_j=(a_1,\dots,a_j)\in\Om_j$,
+\begin{equation}\label{eq:kernel}
+\mu_r\big(a_{j+1}=a\ \big|\ w_j\big)=\frac{2^{-a}\,\mathbf 1\{y_j+g-ha\ge0\}\,U_{r-j-1}(y_j+g-ha)}{U_{r-j}(y_j)},
+\end{equation}
+and the marginal law of the prefix is
+\begin{equation}\label{eq:prefixmarginal}
+\mu_r(w_j)=2^{-K_j}\,\frac{U_{r-j}(y_j)}{U_r(0)} .
+\end{equation}
+\end{theorem}
+\begin{proof}
+\emph{Idea.} The probability of a prefix under $\mu_r$ is the total weight of its admissible completions, divided by $Z_r$; the total weight of completions only depends on where the prefix left the walk, i.e.\ on $y_j$.
+
+\emph{Step 1 (prefix marginal).} Fix a surviving prefix $w_j$. A completion $v=(a_{j+1},\dots,a_r)$ is admissible iff $w_jv\in\Om_r$, i.e.\ iff the walk started at $y_j$ and driven by $v$ stays $\ge0$ for $r-j$ steps. The weight of $w_jv$ is $2^{-K_j}2^{-K(v)}$, so
+\[
+\sum_{v:\,w_jv\in\Om_r}2^{-K(w_jv)}=2^{-K_j}\sum_{v}2^{-K(v)}\mathbf 1\{v\text{ survives from }y_j\}=2^{-K_j}\,U_{r-j}(y_j),
+\]
+because the weights $2^{-K(v)}$ are the probabilities of the draws, as in Step~1 of Proposition~\ref{prop:dict}. Dividing by $Z_r(1,0)=U_r(0)$ gives \eqref{eq:prefixmarginal}. (As a check, summing \eqref{eq:prefixmarginal} over all surviving prefixes of length $j$ gives, by \eqref{eq:composition} with $y=0$, $\sum_{w_j\in\Om_j}2^{-K_j}U_{r-j}(y_j)/U_r(0)=\E[\mathbf 1\{\tau_0>j\}U_{r-j}(S_j)]/U_r(0)=1$.)
+
+\emph{Step 2 (kernel).} By definition of conditional probability, $\mu_r(a_{j+1}=a\mid w_j)=\mu_r(w_ja)/\mu_r(w_j)$. Apply \eqref{eq:prefixmarginal} at levels $j+1$ and $j$ and use $K_{j+1}=K_j+a$, $y_{j+1}=y_j+g-ha$: the ratio is $2^{-a}U_{r-j-1}(y_j+g-ha)/U_{r-j}(y_j)$, if $w_ja$ survives, and $0$ otherwise. The expression depends on the past only through $(j,y_j)$, which is the Markov property.
+\end{proof}
+\noindent\emph{Interpretation.} \eqref{eq:kernel} is a Doob $h$-transform with a \emph{space-time} harmonic function: the free kernel $2^{-a}$ is reweighted by the ratio of the survival probabilities one step later and now. By \eqref{eq:flow} the denominator is exactly the sum of the numerators over $a$, so the kernel sums to $1$. As $r\to\infty$ the dependence on the time-to-go $r-j$ should disappear and the kernel should converge to the time-homogeneous transform with the harmonic function of the wall; this is the content of Section~\ref{sec:critical}.
+
+\par\smallskip{\small\raggedright\noindent\textit{Lean 4 appendix.} The recursion \eqref{eq:flow} is implemented over $\mathbb Q$ with an integer-only survival test in \texttt{CollatzCritical/Survivors.lean}, and the values of Example~\ref{ex:small} are checked there by \texttt{\#guard}; see Appendix~\ref{app:lean}. The paper-1 counterparts are the survivor joint partition (G83) and the first-failure bound (G158).\par}
+
+\begin{example}[Small horizons, in detail]\label{ex:small}
+The exact values $Z_r(1,0)$ for $r=0,\dots,8$ are
+\[
+1,\ \tfrac12,\ \tfrac38,\ \tfrac14,\ \tfrac{13}{64},\ \tfrac{19}{128},\ \tfrac18,\ \tfrac{113}{1024},\ \tfrac{367}{4096}.
+\]
+We verify $r\le2$ by hand using \eqref{eq:flow}. $r=1$: from $y=0$, $a=1$ gives $y_1=g-h=\log\tfrac32\ge0$, and $a\ge2$ gives $g-2h=\log\tfrac34<0$. So $Z_1=2^{-1}=\tfrac12$. $r=2$: from $y_1=\log\tfrac32$ the steps $a=1$ (height $\log\tfrac94$) and $a=2$ (height $\log\tfrac98$) survive, while $a=3$ (height $\log\tfrac9{16}<0$) does not, so $U_1(y_1)=\tfrac12+\tfrac14=\tfrac34$. Hence $Z_2=2^{-1}U_1(y_1)=\tfrac38$, and the surviving words are $(1,1)$ and $(1,2)$ with weights $\tfrac14$ and $\tfrac18$. The kernel \eqref{eq:kernel} gives $\mu_2(a_2=1\mid a_1=1)=\tfrac{1/2}{3/4}=\tfrac23$, in agreement with $\tfrac{1/4}{3/8}$; and \eqref{eq:prefixmarginal} gives $\mu_2(a_1=1)=\tfrac{(1/2)(3/4)}{3/8}=1$, as it must, since $(1)$ is the only length-$1$ prefix that survives. The remaining values of the list are generated by the same recursion (code: \texttt{code/n1\_survival.py}, Lean: \texttt{Survivors.lean}); in Section~\ref{sec:SA} they are verified a second time through an independent identity.
+\end{example}
