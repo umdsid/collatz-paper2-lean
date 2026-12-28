@@ -37,7 +37,7 @@ For any probability law $\Prob'$ on words of length $r$,
 \[
 \E'\log d_w=\sum_{m\ge5,\ (m,6)=1}\Lambda(m)\,\Prob'\big(F_w=\mathrm{id}\text{ on }\Z/m\Z\big),
 \]
-where $\Lambda$ is the von Mangoldt function ($\Lambda(p^k)=\log p$, and $0$ otherwise).
+where $\Lambda$ is the von Mangoldt function ($\Lambda(p^k)=\log p$, and $0$ otherwise; see \citep{apostol}).
 \end{proposition}
 \begin{proof}
 \emph{The mechanism.} The identity $\log n=\sum_{m\mid n}\Lambda(m)$ turns a logarithm of an integer into a sum over its prime-power divisors, so that the expectation of $\log d_w$ becomes a sum over moduli of the probabilities that $m$ divides $d_w$. (It is the Mellin-transform pair $-\zeta'/\zeta=\sum\Lambda(m)m^{-s}$ in disguise: $\zeta(s)\cdot(-\zeta'/\zeta)=-\zeta'$.)
