@@ -96,11 +96,12 @@ Thus $H_j\ge0$ means that the partial block has not yet contracted: $3^j\ge2^{K_
 \draw[->] (0,-2.4) -- (0,1.1) node[above] {$H_j$};
 \foreach \j in {1,...,5} \draw (\j,0.04) -- (\j,-0.04) node[above=2pt] {\j};
 \draw[thick] (-0.2,0) -- (5.4,0);
-\node[anchor=west,gray!60!black] at (3.1,-1.9) {$H_j<0$: the wall has been crossed};
+\node[anchor=west,gray!60!black] at (0.1,-1.9) {$H_j<0$: below the wall};
 \draw[thick,blue!70!black] (0,0) -- (1,0.4055) -- (2,0.8109) -- (3,0.5232) -- (4,-0.4576) -- (5,-2.1316);
 \foreach \j/\v in {0/0,1/0.4055,2/0.8109,3/0.5232,4/-0.4576,5/-2.1316} \fill[blue!70!black] (\j,\v) circle (1.6pt);
 \node[above] at (2,0.8109) {$0.81$};
-\node[below=3pt,align=center] at (4,-0.4576) {first failure,\\$\sg(7)=4$};
+\node[anchor=east,align=right] (ff) at (3.55,-1.05) {first failure,\\$\sg(7)=4$};
+\draw[->,gray] (ff.east) -- (3.93,-0.55);
 \end{tikzpicture}
 \caption{The height path $j\mapsto H_j$ of the word $w=(1,1,2,3,4)$ of $n=7$ (Table~\ref{tab:running}). Each step adds $\log3-a\log2$, which is positive only for $a=1$. The path stays above the wall $H=0$ for three steps, which makes $(1,1,2)$ a survivor of length $3$, and crosses it at $j=4$.}\label{fig:path}
 \end{figure}
@@ -182,24 +183,67 @@ The paper uses several terms from probability and statistical physics. They are 
 \end{description}
 
 \subsection{Correspondence with Part I}\label{sec:dictionary}
-Table~\ref{tab:dict} indicates where each object of \citep{paper1} reappears in this paper.
-\begin{table}[ht]
-\centering\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{p{.43\textwidth}p{.47\textwidth}}
-\textbf{Part I} & \textbf{This paper}\\ \hline
-Haar weight $2^{-K(w)}$, survivor ensemble $\Om_r$, $Z_r(1,0)$ (Sec.~3) & law of a geometric-step walk killed below $0$; $Z_r(1,0)=U_r(0)$ (Prop.~\ref{prop:dict})\\
-Fluid optimizer $k_*(1)=\kappa$ and pressure $F(1)=s(\kappa)-g$ (Thm.~5.6) & mean of the zero-drift tilted law and $\log\rho$ (Prop.~\ref{prop:tilt})\\
-Finite-interval Haar transfer, guard $U_r^*$ (Thm.~13.1) & window $r<0.91\ln M$; reduction to $\sg(n)\le A\ln n$ (Sec.~\ref{sec:integers})\\
-Block renormalization and effective potentials (Secs.~7--8) & the exact flow \eqref{eq:flow}: renormalization in the horizon, with the wall carried exactly\\
-Hard-compatibility work $Z_{r+s}/(Z_rZ_s)$ (Sec.~9) & logarithmic free-energy defect $\tfrac32\log\frac{rs}{r+s}$ (Remark~\ref{rem:composition})\\
-Signed escape and divergence condition (Thms.~11.1--11.2) & exact $E_w=-H_r-\log(1-e^{-H_r})+\log d_w$ (Sec.~\ref{sec:denominator})\\
-Cancellation transport and modular returns (Thms.~12.1--12.2) & divisor identity as a return problem on $\mathrm{Aff}(\Z/m)$ and selection rule (Sec.~\ref{sec:stability})\\
-Divisor-sector envelope (Thm.~5.3) and restricted pressure (Thm.~5.8) & large-deviation input for Conjecture~\ref{conj:C2}\\
-Absence of a stationary law on native integers (Sec.~13.2) & ensemble versus integer statements (Sec.~\ref{sec:integers})
-\end{tabular}
-\caption{Where the objects of Part~I reappear.}\label{tab:dict}
-\end{table}
+The two papers are not related by a one-to-one dictionary. A single object of Part~I is typically refined in several places here, and several objects of Part~I feed one result here. Figure~\ref{fig:network} therefore draws the relation as a network: the boxes on the left are the results of \citep{paper1} used in this paper, those on the right are the corresponding results here, and each line is one connection. Three kinds of connection occur.
+\begin{itemize}
+\item \emph{Identification} (thick lines): the same object, rewritten. The survivor ensemble of Part~I is the survival probability of a walk; the fluid optimizer and the pressure are the mean of the zero-drift tilted law and the logarithm of its normalizer; the block renormalization is the exact flow in the horizon, with the wall carried exactly; the hard-compatibility work is the logarithmic free-energy defect $\tfrac32\log\frac{rs}{r+s}$ of composing two survivor blocks; the escape quantity of Part~I is the exact identity of Section~\ref{sec:denominator}.
+\item \emph{Refinement} (thin lines): a statement of Part~I whose finer structure is determined here. Examples are the finite-size asymptotics of $Z_r$ and the infinite-volume state, the translation term and the divisor in the escape identity, and the divisor-sector envelope and cancellation-transport results of Part~I, which are the large-deviation and return-probability input for Conjecture~\ref{conj:C2}.
+\item \emph{Input or test} (dashed lines): a result of Part~I used as an ingredient (the logarithmic-form gap in the escape identity), or an experiment that tests it (the sieve of Section~\ref{sec:numerics} against the Haar transfer window and the absence of a stationary law on the integers).
+\end{itemize}
+
+\begin{figure}[p]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,
+  box/.style={draw,rounded corners=2pt,text width=3.95cm,minimum height=0.95cm,inner sep=3pt,align=left,font=\scriptsize},
+  old/.style={box,fill=gray!14},
+  new/.style={box,fill=blue!10},
+  ident/.style={very thick,blue!55!black},
+  refine/.style={thin,black!70},
+  input/.style={thin,dashed,black!70}]
+\node[font=\small\bfseries] at (0,1.0) {Part I \citep{paper1}};
+\node[font=\small\bfseries] at (8.3,1.0) {This paper};
+\node[old] (P4) at (0,-0.00) {Block renormalization and effective potentials (Secs.~\mbox{7--8})};
+\node[old] (P1) at (0,-1.22) {Survivor ensemble, Haar weight $2^{-K(w)}$, $Z_r(\beta,t)$ (Sec.~3)};
+\node[old] (P2) at (0,-2.44) {Pressure $F(\beta)$, fluid optimizer $k_*(1)=\kappa$ (Thm.~5.6)};
+\node[old] (P5) at (0,-3.66) {Hard-compatibility work $Z_{r+s}/(Z_rZ_s)$ (Sec.~9)};
+\node[old] (P3) at (0,-4.88) {Divisor-sector envelope, restricted pressure (Thms.~5.3, \mbox{5.8})};
+\node[old] (P7) at (0,-6.10) {Cancellation transport and modular returns (Thms.~\mbox{12.1--12.2})};
+\node[old] (P6) at (0,-7.32) {Signed escape and divergence condition (Thms.~\mbox{11.1--11.2})};
+\node[old] (P9) at (0,-8.54) {Logarithmic-form gap (Lem.~5.1)};
+\node[old] (P8) at (0,-9.76) {Haar transfer, guard $U^*_r$, no stationary law (Thm.~13.1, Sec.~13.2)};
+\node[new] (Q1) at (8.3,-0.00) {Walk dictionary and exact flow (Sec.~\ref{sec:flow})};
+\node[new] (Q4) at (8.3,-1.08) {Critical state, harmonic function $V$ (Sec.~\ref{sec:critical})};
+\node[new] (Q3) at (8.3,-2.16) {Sparre Andersen asymptotics, prefactor $\Phi$ (Sec.~\ref{sec:SA})};
+\node[new] (Q2) at (8.3,-3.24) {Zero-drift tilt, $\rho=e^{F(1)}$ (Sec.~\ref{sec:tilt})};
+\node[new] (Q5) at (8.3,-4.32) {Composition defect $\frac32\log\frac{rs}{r+s}$ (Rem.~\ref{rem:composition})};
+\node[new] (Q8) at (8.3,-5.40) {Divisor identity, selection rule, tightness (Sec.~\ref{sec:stability})};
+\node[new] (Q6) at (8.3,-6.48) {Exact escape identity, sharpened inequality (Sec.~\ref{sec:denominator})};
+\node[new] (Q7) at (8.3,-7.56) {Translation term irrelevant (Prop.~\ref{prop:translation})};
+\node[new] (Q9) at (8.3,-8.64) {Transfer to integers, $\mathrm S(A)$, extinction scale (Sec.~\ref{sec:integers})};
+\node[new] (Q10) at (8.3,-9.72) {Numerical tests (Sec.~\ref{sec:numerics})};
+\draw[ident] (P1.east) -- (Q1.west);
+\draw[ident] (P4.east) -- (Q1.west);
+\draw[ident] (P2.east) -- (Q2.west);
+\draw[ident] (P5.east) -- (Q5.west);
+\draw[ident] (P6.east) -- (Q6.west);
+\draw[refine] (P1.east) -- (Q3.west);
+\draw[refine] (P1.east) -- (Q4.west);
+\draw[refine] (P2.east) -- (Q3.west);
+\draw[refine] (P4.east) -- (Q4.west);
+\draw[refine] (P3.east) -- (Q8.west);
+\draw[refine] (P7.east) -- (Q8.west);
+\draw[refine] (P6.east) -- (Q8.west);
+\draw[refine] (P6.east) -- (Q7.west);
+\draw[refine] (P8.east) -- (Q9.west);
+\draw[input] (P9.east) -- (Q6.west);
+\draw[input] (P8.east) -- (Q10.west);
+\begin{scope}[shift={(0,-11.1)},font=\scriptsize]
+\draw[ident] (0.5,0) -- (1.5,0) node[right,black] {identification};
+\draw[refine] (4.0,0) -- (5.0,0) node[right,black] {refinement};
+\draw[input] (7.3,0) -- (8.3,0) node[right,black] {input or test};
+\end{scope}
+\end{tikzpicture}
+\caption{The relation between Part~I and this paper as a network. Boxes on the left are the results of \citep{paper1} that are used here (with their locations there); boxes on the right are the corresponding results of this paper. The relation is many-to-many: for instance the survivor ensemble of Part~I reappears in the exact flow, in the sharp asymptotics and in the critical state, and the divisor results of Part~I jointly feed the analysis of the common divisor $d_w$.}\label{fig:network}
+\end{figure}
 
 \subsection{Organization and conventions}
 Section~\ref{sec:notation} fixes notation and records the inputs from Part~I. Sections~\ref{sec:flow}--\ref{sec:critical} develop the exact flow, the tilt, the sharp asymptotics and the critical state; Section~\ref{sec:numerics} reports the numerical tests; Sections~\ref{sec:denominator}--\ref{sec:stability} treat the arithmetic; Section~\ref{sec:integers} connects the ensemble with the integers; Section~\ref{sec:discussion} discusses the results and directions for further work. Each section begins with an overview and, where the argument is technical, an orientation in plain terms, and each proof states its outline before the steps, so that the paper can be read at two levels. Worked examples on the running example $n=7$ and on small horizons accompany the main definitions.
