@@ -14,6 +14,7 @@ z=Z(400)
 data=collections.defaultdict(dict)
 for fn in sys.argv[1:]:
     for row in csv.reader(open(fn)):
+        if not row or not row[0].strip().lstrip('-').isdigit(): continue   # skip a header line
         lg,r,c=int(row[0]),int(row[1]),int(row[2]); data[lg][r]=c
 print("logM  M          ln M   0.91lnM  r*(5%)  r*(10%)  c_emp(5%)  last r with count>=1000  rmax")
 for lg in sorted(data):

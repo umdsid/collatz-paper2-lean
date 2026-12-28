@@ -2,7 +2,7 @@
 \section{Numerical methods and code}\label{app:code}
 Everything below is in the directory \texttt{code/} of the repository, and \texttt{scripts/run\_all.sh} runs it in the right order. The default run uses the shipped sieve data \texttt{data/sieve\_34.csv} and takes a few minutes; \texttt{scripts/run\_all.sh --full} also recompiles and reruns the sieve to $2^{34}$ (a few minutes on two cores) and the Monte Carlo and modular programmes.
 \begin{itemize}
-\item \texttt{sieve.cpp}, \texttt{gen\_bj.py}: OpenMP sieve for $\sg(n)$ on the first $M=2^L$ odd integers with exact $128$-bit arithmetic; fails at step $j$ iff $K_j\ge b_j=\lfloor j\kappa\rfloor+1$ (thresholds stored in \texttt{bj.h}). Output: CSV \texttt{L,r,count}.
+\item \texttt{sieve.cpp}, \texttt{gen\_bj.py}: Multithreaded C++ sieve for $\sg(n)$ on the first $M=2^L$ odd integers with exact $128$-bit arithmetic; fails at step $j$ iff $K_j\ge b_j=\lfloor j\kappa\rfloor+1$ (thresholds stored in \texttt{bj.h}). Output: CSV \texttt{L,r,count}.
 \item \texttt{analyze.py}: exact $Z_r(1,0)$ by the $(j,K)$ recursion and the comparison of Table~\ref{tab:sieve}.
 \item \texttt{records.cpp}: records of $\sg(n)$ and $\sg(n)/\ln n$ (Table~\ref{tab:records}).
 \item \texttt{sparre\_andersen.py}: the recursion \eqref{eq:Zrecursion}, Lemma~\ref{lem:cr}, the prefactor $\Phi$ of \eqref{eq:Phi}, jump sizes and the constants of Corollary~\ref{cor:prefactor}; writes \texttt{b\_sa.npy}.

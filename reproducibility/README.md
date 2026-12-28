@@ -1,6 +1,6 @@
 # Computational reproducibility
 
-All scripts live in `code/` and are run from that directory (`scripts/run_all.sh` does this for you). Requirements: Python 3 with `numpy`, `scipy`, `matplotlib`; `g++` with OpenMP for the sieve; `pdflatex` for the paper. Table and figure numbers refer to the compiled manuscript and may shift after edits.
+All scripts live in `code/` and are run from that directory (`scripts/run_all.sh` does this for you). Requirements: Python 3 with `numpy`, `scipy`, `matplotlib`; a C++17 compiler (`g++` or Apple `clang++`; threads via the standard library, no OpenMP) for the sieve; `pdflatex` for the paper. Table and figure numbers refer to the compiled manuscript and may shift after edits.
 
 | Output in the paper | Script | Time (rough) |
 |---|---|---|
