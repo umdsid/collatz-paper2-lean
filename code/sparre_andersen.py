@@ -42,5 +42,7 @@ print("after removing the mean offset: rms=%.4f  max=%.4f"%(d.std(),np.abs(d-d.m
 eps=1e-9
 print("Phi(0+)-Phi(1-) = %.5f ; first jumps: m=1 at u={kappa}=%.4f size b_1 h/(sig sqrt 2pi)=%.4f"%(Phi(eps)-Phi(1-eps),kap%1,b[1]*h/(sig*math.sqrt(2*math.pi))))
 print("jump at u={kappa}: %.4f"%(Phi((kap%1)+eps)-Phi((kap%1)-eps)))
-print("predicted mean prefactor exp(sum c)*Abar =",math.exp(S)*Abar, " (tail of sum c beyond R adds ~",2*0.0+0,")")
+tailc=Abar*2/math.sqrt(R)          # sum_{r>R} c_r ~ Abar * int_R^inf r^{-3/2} dr
+print("tail of sum c beyond R (c_r ~ Abar r^{-3/2}): %.5f ;  s = sum_r c_r ~ %.5f"%(tailc,S+tailc))
+print("predicted mean prefactor exp(s)*Abar: truncated sum %.4f ; with the tail %.4f"%(math.exp(S)*Abar,math.exp(S+tailc)*Abar))
 np.save("b_sa.npy",b)
