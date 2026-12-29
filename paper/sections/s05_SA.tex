@@ -40,7 +40,7 @@ Replacing $z$ by $z/\rho$ in the identity (the change of variable $z\mapsto z/\r
 \begin{equation}\label{eq:SA}
 \sum_{r\ge0}b_rz^r=\exp\Big(\sum_{r\ge1}c_rz^r\Big),\qquad r\,b_r=\sum_{j=1}^rj\,c_j\,b_{r-j}\qquad(|z|<1),
 \end{equation}
-where $b_r\le1$ and $rc_r\le1$. The sequence $c$ is the \emph{Lévy sequence} of a compound-Poisson interpretation that organizes the proof below: \eqref{eq:SA} says $b=e^{s}\cdot(\text{law of a compound Poisson sum with jump intensities }c_j)$, with $s=\sum_jc_j$ (finite by Lemma~\ref{lem:cr}).
+where $b_r\le1$ and $rc_r\le1$. The sequence $c$ is the \emph{L\'evy sequence} of a compound-Poisson interpretation that organizes the proof below: \eqref{eq:SA} says $b=e^{s}\cdot(\text{law of a compound Poisson sum with jump intensities }c_j)$, with $s=\sum_jc_j$ (finite by Lemma~\ref{lem:cr}).
 
 \begin{lemma}[Asymptotics of $c_r$]\label{lem:cr}
 Define, for $u\in[0,1)$,
@@ -71,7 +71,7 @@ and the geometric series is $\sum_me^{-\theta_*h(\theta_r+m)}=e^{-\theta_*h\thet
 Consequently $s:=\sum_{r\ge1}c_r<\infty$ and, letting $z\uparrow1$ in \eqref{eq:SA} (monotone convergence), $\sum_{r\ge0}b_r=e^{s}$. Numerically $s\approx2.054$.
 
 \subsection{The survival prefactor}
-\noindent\textbf{Mechanism: one dominant index.} Equation \eqref{eq:SA} says that $b$ is the exponential (under convolution) of $c$, and $c_r\sim r^{-3/2}$ is a \emph{heavy-tailed} sequence, in the sense that it decays only polynomially. For the exponential of a heavy-tailed sequence there is a classical principle (the ``one big jump'' or subexponential principle, see \citep{choverney}): $b_r$ is dominated by the scenarios in which exactly \emph{one} of the Poisson ``jumps'' is large, of size $r-m$, while everything else conspires to make up a small total $m$. The probability weight of ``everything else totalling $m$'' is exactly $b_m$ (the same object at smaller index), and the large jump contributes $c_{r-m}$. This suggests $b_r\approx\sum_mb_m\,c_{r-m}$, which, with $c_{r-m}\approx(r-m)^{-3/2}A(\theta_{r-m})\approx r^{-3/2}A(\{\theta_r-m\kappa\})$, is exactly the prefactor $\Phi$ below. The phases $\theta_{r-m}=\{\theta_r-m\kappa\}$ are the reason the answer is not a constant. The following theorem makes this mechanism precise.
+\noindent\textbf{Mechanism: one dominant index.} Equation \eqref{eq:SA} says that $b$ is the exponential (under convolution) of $c$, and $c_r\sim r^{-3/2}$ is a \emph{heavy-tailed} sequence, in the sense that it decays only polynomially. For the exponential of a heavy-tailed sequence there is a classical principle (the ``one big jump'' or subexponential principle, see \citep{choverney}): $b_r$ is dominated by the scenarios in which exactly \emph{one} of the Poisson ``jumps'' is large, of size $r-m$, while everything else conspires to make up a small total $m$. The probability weight of ``everything else totaling $m$'' is exactly $b_m$ (the same object at smaller index), and the large jump contributes $c_{r-m}$. This suggests $b_r\approx\sum_mb_m\,c_{r-m}$, which, with $c_{r-m}\approx(r-m)^{-3/2}A(\theta_{r-m})\approx r^{-3/2}A(\{\theta_r-m\kappa\})$, is exactly the prefactor $\Phi$ below. The phases $\theta_{r-m}=\{\theta_r-m\kappa\}$ are the reason the answer is not a constant. The following theorem makes this mechanism precise.
 \begin{theorem}[Survival prefactor]\label{thm:prefactor}
 Define, for $u\in[0,1)$,
 \begin{equation}\label{eq:Phi}
